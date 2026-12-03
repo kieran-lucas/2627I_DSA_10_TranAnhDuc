@@ -4,15 +4,8 @@ out/
 build/
 target/
 
-# IntelliJ user state
-**/.idea/workspace.xml
-**/.idea/usage.statistics.xml
-**/.idea/dictionaries/
-**/.idea/shelf/
-**/.idea/httpRequests/
-**/.idea/queries/
-**/.idea/dataSources/
-**/.idea/dataSources.local.xml
+# IntelliJ local settings
+.idea/
 *.iws
 
 # OS and temporary files
