@@ -1,6 +1,6 @@
 # Bài 3 · Vết bảng băm
 
-Dùng `h(k) = k mod 17` với các khóa nguyên đã cho.
+Hàm băm cho bảng 17 ô là `h(k) = k mod 17`.
 
 ## a. Linear probing
 
@@ -14,11 +14,11 @@ Dùng `h(k) = k mod 17` với các khóa nguyên đã cho.
 | 16 | 16 | 16 |
 | 33 | 16 → 0 | 0 |
 
-Các ô khác rỗng. Tìm **6** gặp ngay ô 6, tìm **33** đi từ ô 16 đến ô 0. Tìm **40** đi qua 6, 7, 8 đến ô 9 rỗng nên dừng.
+Các ô còn lại rỗng. Vết tìm **6** là `6`, vết tìm **33** là `16 → 0`. Vết tìm **40** là `6 → 7 → 8 → 9`. Ô 9 rỗng nên bảng không chứa 40.
 
 ## b. Separate chaining
 
-Mỗi khóa được thêm vào đầu danh sách của bucket.
+Khóa mới đứng đầu danh sách trong cùng bucket.
 
 | Bucket | Thay đổi khi chèn |
 |---:|---|

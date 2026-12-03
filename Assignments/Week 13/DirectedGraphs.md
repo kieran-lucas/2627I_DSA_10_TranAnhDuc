@@ -2,7 +2,7 @@
 
 ## 4.2.2 · Danh sách kề của tinyDGex2
 
-Dùng thứ tự cạnh trong hình và cách chèn đầu danh sách của `Digraph` trong algs4. Mỗi hàng ghi các đỉnh nhận cạnh đi từ đỉnh ở cột đầu.
+Vì `Digraph` của algs4 chèn vào đầu danh sách kề, các láng giềng ra của mỗi đỉnh xuất hiện theo thứ tự ngược với thứ tự cạnh trong hình.
 
 | Đỉnh | Láng giềng ra |
 |---:|---|
@@ -21,4 +21,4 @@ Dùng thứ tự cạnh trong hình và cách chèn đầu danh sách của `Dig
 
 ## 4.2.15 · Thành phần liên thông mạnh trong DAG
 
-Mỗi đỉnh tự tạo thành một thành phần liên thông mạnh, kể cả đỉnh cô lập. Nếu hai đỉnh phân biệt u và v thuộc cùng một thành phần thì có đường u→v và v→u. Ghép hai đường tạo một lối đi có hướng khép kín, trong đó có chu trình. Điều đó mâu thuẫn với giả thiết DAG.
+**Mỗi đỉnh là một thành phần liên thông mạnh.** Nếu hai đỉnh phân biệt u và v cùng thành phần, tồn tại đường từ u đến v và từ v về u. Ghép hai đường cho một đường đi khép kín có chứa chu trình có hướng, trái với giả thiết DAG.

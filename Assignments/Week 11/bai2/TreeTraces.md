@@ -2,7 +2,7 @@
 
 ## a. Max-heap
 
-Mảng theo thứ tự mức sau mỗi thao tác. Khi xóa, đưa khóa cuối lên gốc rồi cho chìm xuống theo nhánh con lớn hơn.
+Bốn khóa lấy ra lần lượt là **10, 9, 8, 7**. Mảng heap sau mỗi thao tác được ghi theo thứ tự mức.
 
 | Thao tác | Mảng heap |
 |---|---|
@@ -23,7 +23,7 @@ Mảng theo thứ tự mức sau mỗi thao tác. Khi xóa, đưa khóa cuối l
 
 ## b và c. BST và AVL
 
-Ký hiệu `k(trái, phải)` cho biết khóa gốc và hai cây con, `-` là cây rỗng. Với nút có hai con, dùng khóa nhỏ nhất của cây con phải làm khóa thay thế. Cột AVL cân bằng lại trên đường quay về gốc.
+Trong bảng, `k(trái, phải)` biểu diễn nút gốc k và hai cây con. Dấu `-` là cây rỗng. Khi xóa 3, khóa thay thế là 4 trong cả hai cây. Sau khi xóa 5 ở cây AVL, cây con gốc 4 mất cân bằng trái. Xoay trái tại 1 rồi xoay phải tại 4 cho cây con `2(1,4)`.
 
 | Thao tác | BST thường | AVL |
 |---|---|---|

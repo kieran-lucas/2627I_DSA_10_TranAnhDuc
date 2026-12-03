@@ -2,19 +2,19 @@
 
 ## Câu COS226 f25 1a · Bộ nhớ LinearProbingHashST
 
-Gọi M là độ dài mảng. Theo mô hình 64 bit, đối tượng giữ hai tham chiếu và một biến `int`, tốn 40 byte sau khi làm tròn. Hai mảng tốn khoảng `24 + 4M` và `24 + 8M` byte. Các đối tượng String do client cấp phát.
+Đặt M là chiều dài mỗi mảng. Đối tượng chiếm 40 byte cho header, hai tham chiếu, biến `int` và phần đệm. Hai mảng chiếm xấp xỉ `24 + 4M` và `24 + 8M` byte. Bộ nhớ do bảng cấp phát là khoảng `88 + 12M` byte.
 
-Trường hợp xấu nhất xảy ra ngay trước ngưỡng giảm kích thước, khi n chỉ lớn hơn M/8 một đơn vị. Khi đó M gần bằng 8n. Tổng bộ nhớ ổn định sau thao tác, tính cả tham chiếu, xấp xỉ **96n byte**.
+Ngay trước khi giảm kích thước, `n = M/8 + 1`, nên M xấp xỉ 8n. Do đó, trong trường hợp xấu nhất, bảng dùng xấp xỉ **96n byte**.
 
 ## 3.4.5 · hashCode luôn trả 17
 
-Hợp lệ theo hợp đồng `equals` và `hashCode` vì hai đối tượng bằng nhau luôn có cùng mã băm. Mọi khóa dồn vào một bucket hoặc một cụm dò tuyến tính. Với bảng băm kiểu danh sách liên kết hoặc linear probing, một phép tìm có thể phải xét Θ(n) khóa.
+**Hợp lệ.** Hai đối tượng bằng nhau đều có mã băm 17. Tuy nhiên, mọi khóa đều có cùng mã băm, nên chúng dồn vào một bucket khi nối chuỗi hoặc một cụm khi dò tuyến tính. Một lần tìm kiếm có thể phải xét Θ(n) khóa.
 
 ## 3.4.11 · Linear probing có tăng kích thước
 
-Dùng A = 1, B = 2, …, Z = 26 và `h(k) = 11k mod M`. Đọc các dòng từ trên xuống. Chỉ số mảng bắt đầu từ 0, các ô không liệt kê đều rỗng.
+Với A = 1, …, Z = 26, vị trí băm là `h(k) = 11k mod M`. Các ô không có trong bảng đều rỗng.
 
-| Sau khi chèn | M sau khi rehash | Nội dung |
+| Sau khi chèn | M | Các ô có khóa |
 |---|---:|---|
 | A | 8 | 3:A, 7:E |
 | Y | 16 | 1:S, 3:Y, 7:E, 11:A |

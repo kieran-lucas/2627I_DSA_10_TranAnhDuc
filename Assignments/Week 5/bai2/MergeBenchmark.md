@@ -1,8 +1,8 @@
 # Bài 2 · Khảo sát Merge Sort
 
-Dùng `Merge.sort` của algs4 và Insertion Sort ở Week 4. Cả hai xử lý cùng input ở từng lượt. Năm loại dữ liệu, bốn kích thước và seed trùng với khảo sát Week 4. Chạy luân phiên thứ tự hai thuật toán. Đọc tệp, sao chép mảng, boxing và kiểm tra kết quả nằm ngoài đoạn đo. Merge Sort vẫn thao tác trên `Integer[]`, còn Insertion Sort trên `int[]`, nên số đo bao gồm khác biệt chi phí của hai kiểu biểu diễn.
+Thí nghiệm so sánh `Merge.sort` của algs4 với Insertion Sort ở Week 4 trên cùng dữ liệu. Năm loại dữ liệu, bốn kích thước và seed đều lấy theo khảo sát Week 4. Thứ tự chạy hai thuật toán được đảo sau mỗi lượt. Thời gian chỉ tính lời gọi sắp xếp. Merge Sort xử lý `Integer[]` và Insertion Sort xử lý `int[]`, nên kiểu mảng cũng ảnh hưởng đến số đo.
 
-Chạy trên OpenJDK 25. Mỗi tổ hợp ghi trung bình của 10 lượt, riêng mảng tăng dần và bằng nhau là 100 lượt. Mỗi giá trị dưới đây tính bằng **ms**.
+Thời gian trung bình tính bằng **ms** trên OpenJDK 25. Mỗi trường hợp có 10 lượt đo, riêng mảng tăng dần và mảng toàn khóa bằng nhau có 100 lượt.
 
 | Dữ liệu | N | Lượt đo | Insertion | Merge |
 |---|---:|---:|---:|---:|
@@ -27,18 +27,4 @@ Chạy trên OpenJDK 25. Mỗi tổ hợp ghi trung bình của 10 lượt, riê
 | Bằng nhau | 4000 | 100 | 0.004211 | 0.443570 |
 | Bằng nhau | 8000 | 100 | 0.008438 | 0.926316 |
 
-Merge Sort nhanh hơn trên mảng giảm dần ở cả bốn kích thước. Với dữ liệu tệp và ngẫu nhiên, lợi thế xuất hiện ở cỡ lớn trong lần chạy này. Ở cỡ 8.000, Merge mất khoảng một nửa thời gian của Insertion cho hai nhóm đó. Insertion vẫn nhanh hơn rõ rệt với mảng tăng dần và mảng toàn khóa bằng nhau, vì vòng dịch dừng ngay ở mỗi phần tử. Số đo tệp cỡ 1.000 của Merge cao hơn cỡ 2.000 trong lần chạy này, nên chưa thể xem các tỷ lệ ở cỡ nhỏ là ổn định.
-
-Từ thư mục gốc repository, biên dịch vào một thư mục tạm và chạy với thư mục làm việc là `Assignments/Week 4`, nơi chứa `algs4-data`.
-
-```powershell
-$dsaBench = Join-Path ([System.IO.Path]::GetTempPath()) ([System.Guid]::NewGuid().ToString())
-New-Item -ItemType Directory -Path $dsaBench | Out-Null
-javac -cp lib/algs4.jar -d $dsaBench 'Assignments/Week 4/BenchmarkData.java' 'Assignments/Week 4/bai1/InsertionSort.java' 'Assignments/Week 5/bai2/MergeBenchmark.java'
-Push-Location 'Assignments/Week 4'
-try {
-    java -cp "$dsaBench;../../lib/algs4.jar" MergeBenchmark
-} finally {
-    Pop-Location
-}
-```
+Trên mảng giảm dần, Merge Sort nhanh hơn ở cả bốn cỡ. Với dữ liệu tệp và ngẫu nhiên, ở N = 8.000, Merge Sort mất khoảng một nửa thời gian của Insertion Sort. Ở mảng tăng dần và mảng toàn khóa bằng nhau, Insertion Sort nhanh hơn vì không phải dịch phần tử. Riêng số đo Merge Sort trên tệp 1.000 phần tử cao hơn tệp 2.000 phần tử, nên tỷ lệ ở hai cỡ nhỏ còn dao động.
