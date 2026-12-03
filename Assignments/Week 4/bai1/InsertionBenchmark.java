@@ -1,11 +1,8 @@
-import edu.princeton.cs.algs4.In;
-import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.Locale;
 
 public class InsertionBenchmark {
-    public static void main(String[] args) throws Exception {
-        Path data = DownloadAlgs4Data.download();
+    public static void main(String[] args) {
         String[] types = {"file", "random", "ascending", "descending", "equal"};
         int[] sizes = {1000, 2000, 4000, 8000};
         System.out.println("Java: " + System.getProperty("java.version"));
@@ -24,15 +21,7 @@ public class InsertionBenchmark {
                 "Type", "N", "Runs", "Total (ns)", "Mean (ns)", "Mean (ms)");
         for (String type : types) {
             for (int size : sizes) {
-                int[] fileValues = null;
-                if (type.equals("file")) {
-                    In input = new In(data.resolve(size / 1000 + "Kints.txt").toString());
-                    fileValues = input.readAllInts();
-                    input.close();
-                    if (fileValues.length != size) {
-                        throw new IllegalStateException("Unexpected file size");
-                    }
-                }
+                int[] fileValues = type.equals("file") ? BenchmarkData.create(type, size, 0) : null;
                 for (int warmup = 0; warmup < 20; warmup++) {
                     int[] values = fileValues == null
                             ? BenchmarkData.create(type, size, warmup + 10000) : fileValues.clone();

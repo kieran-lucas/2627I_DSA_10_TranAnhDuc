@@ -1,15 +1,18 @@
 # Java build output
 *.class
-/out/
-/build/
-/target/
+out/
+build/
+target/
 
-# IntelliJ user state; keep project, module, and library XML tracked
-.idea/workspace.xml
-.idea/usage.statistics.xml
-.idea/dictionaries/
-.idea/shelf/
-.idea/httpRequests/
+# IntelliJ user state
+**/.idea/workspace.xml
+**/.idea/usage.statistics.xml
+**/.idea/dictionaries/
+**/.idea/shelf/
+**/.idea/httpRequests/
+**/.idea/queries/
+**/.idea/dataSources/
+**/.idea/dataSources.local.xml
 *.iws
 
 # OS and temporary files
