@@ -11,7 +11,7 @@
 | 5 | n lượt ngoài, mỗi lượt có ⌈lg n⌉ lượt trong | n lg n | Θ(n lg n) |
 | 6 | Với mỗi cặp i, j có n + (n − 1) + … + 1 lượt | 50n³ | Θ(n³) |
 
-Ở đoạn 6 có n lựa chọn i và 100 lựa chọn j, nên số lần gọi chính xác là 50n²(n + 1).
+Đính chính đoạn 6 ở trang 1 của [bản viết tay](DSA_Week2.pdf). Với mỗi cặp `(i, j)`, khi `k = 0` thì vòng `l` chạy `n` lần, khi `k = 1` thì chạy `n − 1` lần, và khi `k = n − 1` thì chạy đúng một lần. Có `100n` cặp, nên tổng là `100n × n(n + 1)/2 = 50n²(n + 1) ∼ 50n³`.
 
 ## 1.4.5 · Ký hiệu xấp xỉ
 
@@ -57,3 +57,13 @@ Theo mô hình 64 bit, header đối tượng chiếm 16 byte, header mảng 24 
 | Double | 24 B, một double | 24 B |
 
 Theo mô hình String trong giáo trình, một chuỗi dài L gồm đối tượng 40 byte và mảng char cỡ `24 + 2L` byte trước khi làm tròn. Dữ liệu do đối tượng khác sở hữu chỉ tính phần tham chiếu đã có trong cột thứ hai. Trường static thuộc lớp, không tính cho mỗi đối tượng.
+
+## 1.4.3 · Đồ thị của DoublingTest
+
+Từ thư mục Week 02, dùng JDK 11 trở lên để in CSV cho `N = 250, 500, 1000`, mỗi cỡ đo ba lần.
+
+```powershell
+java --class-path '../../lib/algs4.jar' DoublingTestPlot.java --data 1000 3
+```
+
+Bỏ `--data` để mở cửa sổ vẽ. Hai đồ thị lấy cùng số đo và tự chọn khoảng trục theo các điểm. Nếu tăng gấp đôi `N` làm thời gian tăng gấp tám, độ dốc giữa hai điểm log–log là `log₁₀(8)/log₁₀(2) = 3`. [DoublingTestPlot.java](DoublingTestPlot.java)

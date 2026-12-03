@@ -14,8 +14,8 @@ public class SecondShortestPath extends DijkstraSP {
     }
 
     /**
-     * Tìm đường đi đơn tốt nhất trong các đường khác đường do pathTo trả về.
-     * Hai đường phân biệt có thể cùng độ dài. Trả về null nếu không có đường thứ hai.
+     * Tìm một đường đi đơn khác có cùng độ dài ngắn nhất với đường do pathTo trả về.
+     * Trả về null nếu không có đường hoặc chỉ có một đường đạt độ dài ngắn nhất.
      */
     public Iterable<DirectedEdge> secondPathTo(int target) {
         Iterable<DirectedEdge> shortest = pathTo(target);
@@ -25,8 +25,7 @@ public class SecondShortestPath extends DijkstraSP {
 
         // Đường đi đơn khác luôn bỏ qua ít nhất một cạnh của đường đầu tiên.
         Iterable<DirectedEdge> edges = graph.edges();
-        Iterable<DirectedEdge> second = null;
-        double bestDistance = Double.POSITIVE_INFINITY;
+        double shortestDistance = distTo(target);
         for (DirectedEdge omitted : shortest) {
             EdgeWeightedDigraph restricted = new EdgeWeightedDigraph(graph.V());
             for (DirectedEdge edge : edges) {
@@ -35,13 +34,11 @@ public class SecondShortestPath extends DijkstraSP {
                 }
             }
             DijkstraSP candidate = new DijkstraSP(restricted, source);
-            double distance = candidate.distTo(target);
-            if (distance < bestDistance) {
-                bestDistance = distance;
-                second = candidate.pathTo(target);
+            if (candidate.distTo(target) == shortestDistance) {
+                return candidate.pathTo(target);
             }
         }
-        return second;
+        return null;
     }
 
     public static void main(String[] args) {
@@ -55,7 +52,7 @@ public class SecondShortestPath extends DijkstraSP {
         SecondShortestPath paths = new SecondShortestPath(graph, source);
         Iterable<DirectedEdge> second = paths.secondPathTo(target);
         if (second == null) {
-            System.out.println("No second path");
+            System.out.println("No second shortest path");
             return;
         }
 

@@ -1,9 +1,14 @@
 # Bài 2 — Khảo sát Selection Sort
 
-Đo thực tế ngày 11/10/2026, cùng máy/JDK, loại dữ liệu, kích thước, seed và số lượt
-như Bài 1. Mỗi trường hợp có 20 lượt khởi động trước khi đo. Chỉ `SelectionSort.sort`
-nằm trong khoảng đo `System.nanoTime()`. [Số đo từng lượt](runs.csv) và [bảng trung bình](../ketqua.csv) lưu kết quả.
-Hai thuật toán chạy trong hai tiến trình JVM riêng; không bảo đảm cùng tải hệ thống.
+Số liệu ngày 11/10/2026 đến từ `SelectionBenchmark.java` ở commit `b7d8f42` trong
+`Assignments/week4/bai2`. Lần đó dùng cùng máy, JDK, dữ liệu, seed và số lượt như
+Bài 1. Mỗi trường hợp có 20 lượt khởi động. Đồng hồ chỉ bao quanh `SelectionSort.sort`.
+Insertion và Selection chạy ở hai JVM riêng nên tải hệ thống có thể khác nhau.
+[Số đo từng lượt](runs.csv) · [Bảng trung bình](../ketqua.csv)
+
+[SelectionBenchmark.java](SelectionBenchmark.java) hiện đo cặp Insertion và Selection
+trong cùng JVM. Chương trình đảo thứ tự hai thuật toán qua các lượt, đo năm khối
+20 lượt cho mỗi điều kiện và in kết quả mới ra stdout.
 
 ## So sánh trực tiếp
 
@@ -53,13 +58,14 @@ Hai thuật toán chạy trong hai tiến trình JVM riêng; không bảo đảm
 
 ## Kiểm thử
 
-208 ca cho cả `SelectionSort` và `Selection` phiên bản `Comparable[]`: đều đạt.
+`SelectionSortTest.java` ở commit `b7d8f42` đối chiếu 208 ca cho cả `SelectionSort`
+và `Selection` phiên bản `Comparable[]`.
 Bao gồm mảng rỗng, một phần tử, số âm, trùng lặp, biên `int` và 200 mảng ngẫu nhiên.
 Mỗi lượt benchmark kiểm tra mảng tăng dần. Đã đối chiếu đủ 920 lượt/20 dòng trung bình
 ở mỗi bài; trung bình CSV khớp tổng các lượt đo chia số lượt.
 
-`Selection.java` cũ có phương thức khai báo lồng trong `sort`, lời gọi `compareTo` sai,
-thiếu kiểu tham số/biến tạm. Đã thay bằng hai vòng `for` và phép đổi chỗ cơ bản.
+Mã hiện tại còn đối chiếu hai thuật toán với `Arrays.sort` cho từng lượt đo
+và tám mảng kiểm thử trước khi đo.
 
 ## 2.1.7 - Mảng sắp xếp giảm dần
 

@@ -89,7 +89,7 @@ Tại mỗi nút, khóa 5 quyết định nhánh kế tiếp. Mọi khóa còn l
 | Chuỗi | Kết luận |
 |---|---|
 | a | Hợp lệ. Luôn đi trái và các khóa giảm dần về 5. |
-| b | Bản local in `53`, nằm ngoài miền 1-10 và không kết thúc tại 5. Nếu ký tự cuối được hiệu đính thành `5` thì `4,10,8,7,5` hợp lệ. |
+| b | Đề in `53`, nằm ngoài miền 1–10. Nếu số cuối là `5` thì `4,10,8,7,5` hợp lệ. |
 | c | Hợp lệ. Các cận dưới tăng dần, các cận trên giảm dần và 5 nằm trong mọi khoảng cho tới khi tìm thấy. |
 | d | Không hợp lệ. Sau `2,7,3`, nhánh kế tiếp phải có khóa trong $(3,7)$, nên không thể là 8. |
 | e | Hợp lệ. Các bước đều tuân theo các khoảng $(1,10)$, $(2,10)$ rồi $(4,8)$ trước khi đến 5. |
@@ -98,9 +98,13 @@ Với đề đúng như in, chọn **b và d**. Nếu b kết thúc bằng 5 th�
 
 ## 3.2.6 và 3.2.7 - Height và số so sánh trung bình
 
+Phần tra cứu, chèn và xóa dựa trên mã mẫu của Sedgewick và Wayne theo đề Bài 1. Các mục dưới đây bổ sung chiều cao và tổng độ sâu. [BST.java của Princeton](https://algs4.cs.princeton.edu/32bst/BST.java.html)
+
 [BST.java](bai1/BST.java) có hai cách tính mỗi đại lượng. Với cây rỗng, height là $-1$ và quy ước số so sánh trung bình là 0. `height()` và `avgCompares()` duyệt mọi nút, dùng $O(n)$ thời gian và $O(h+1)$ stack lời gọi.
 
 Bản lưu ở nút dùng quan hệ $H=1+\max(H_L,H_R)$ và $P=P_L+P_R+n_L+n_R$. Khi hai cây con gắn vào gốc, độ sâu của mỗi hậu duệ tăng một. Từ đó `heightCached()` đọc $H$ và `avgComparesCached()` trả $1+P/n$ trong $O(1)$. Mỗi lần chèn hoặc xóa chỉ sửa thông tin trên đường bị thay đổi, với $O(1)$ công việc bổ sung tại mỗi nút. Hai trường lưu thêm dùng $O(n)$ bộ nhớ. [TestBST.java](bai1/TestBST.java) kiểm tra hai cách tính cùng kết quả sau các cập nhật và bao phủ các phương thức ở 3.2.10.
+
+Ví dụ với `4(2(1,-),6)`, cây con gốc 2 có hai nút và tổng độ sâu 1. Cây con gốc 6 có một nút và tổng độ sâu 0. Vậy tại gốc 4, `P = 1 + 0 + 2 + 1 = 4` và mỗi lần tìm thành công dùng trung bình `1 + 4/4 = 2` phép so sánh.
 
 ## 3.2.15 - Trace trên cây gốc E trong hình
 

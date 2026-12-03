@@ -49,6 +49,14 @@ Mỗi đỉnh ngoài nguồn có đúng một cha tối ưu. Do đó dữ liệu
 | 1 | 0,94 | – |
 | 6 | 1,25 | – |
 
+## 4.4.7 · Tìm một đường ngắn nhất thứ hai
+
+Đề gốc yêu cầu trả `null` nếu chỉ có một đường đạt độ dài ngắn nhất. Chẳng hạn, nếu `s → a → t` có độ dài 2 và `s → t` có độ dài 3 thì kết quả là `null`. Nếu cả hai cùng có độ dài 2 thì hàm trả đường còn lại sau khi `pathTo(t)` đã chọn một đường. [Algorithms, 4th Edition, tr. 684](https://zaco.au/lib/tech/programming/Algorithms.pdf#page=698)
+
+Gọi $P$ là đường từ `pathTo(t)`. Một đường đi đơn khác $P$ phải bỏ qua ít nhất một cạnh của $P$. Bỏ lần lượt từng cạnh của $P$, chạy lại Dijkstra và trả kết quả đầu tiên có khoảng cách bằng `distTo(t)`. Nếu có đường ngắn nhất khác $P$, ít nhất một lần bỏ cạnh vẫn giữ được đường đó. Trường hợp không tới được `t` cũng trả `null`.
+
+Với $k$ cạnh trên $P$, hàm chạy lại Dijkstra tối đa $k$ lần và giữ một đồ thị tạm mỗi lần. Nó dùng trọng số không âm và so sánh khoảng cách `double` do cùng cài đặt Dijkstra tính. [SecondShortestPath.java](4.4.7/SecondShortestPath.java) · [DijkstraSP.java](https://algs4.cs.princeton.edu/44sp/DijkstraSP.java.html)
+
 ## 4.4.11 · Bộ nhớ của EdgeWeightedDigraph
 
 Theo mô hình 64 bit, header đối tượng chiếm 16 byte, header mảng 24 byte, tham chiếu 8 byte, `int` 4 byte và `double` 8 byte. Với bản danh sách kề trong algs4, mỗi cạnh thuộc đúng một danh sách.

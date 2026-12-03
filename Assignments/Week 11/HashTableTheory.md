@@ -150,3 +150,9 @@ Tìm **6** trong bucket 6 phải đi qua 23. Tìm **33** gặp ngay đầu bucke
 | Counting Sort | O(n + m + R). Hai lượt đếm tốn O(n + m), duyệt miền giá trị tốn O(R). | O(101) cho mảng đếm. |
 
 Các mức bộ nhớ trong bảng chưa tính chuỗi đầu ra. Hai khóa phân biệt trong miền của B có hiệu tuyệt đối từ 1 đến 100, nên chúng có phần dư khác nhau modulo 101. Vì vậy mảng 101 ô lưu được tần suất riêng của từng khóa.
+
+## Bài 6 - Running Median bằng cây tìm kiếm
+
+Hai `TreeSet` giữ hai nửa của dãy đã đọc. Phần tử lớn nhất ở nửa dưới nhỏ hơn hoặc bằng phần tử nhỏ nhất ở nửa trên, và nửa dưới được phép nhiều hơn một phần tử. Với `5, 5, 7`, hai số 5 có chỉ số khác nhau nên cả hai vẫn được lưu. Sau khi thêm 7, nếu nửa trên có hai nút thì chuyển nút nhỏ nhất của nó xuống nửa dưới. Trung vị là 5.
+
+Mỗi lần đọc dùng $O(\log n)$ thời gian để chèn và cân bằng hai nửa. Các bài nhận stdin ở tuần này dùng cùng cách đọc số và giữ hàm đọc ngay trong mỗi file để có thể chạy riêng. [RunningMedian.java](bai6/RunningMedian.java)

@@ -3,7 +3,9 @@ import java.util.TreeMap;
 
 /**
  * Ngăn xếp chứa các chuỗi phân biệt. Push một chuỗi đã có sẽ đưa nó lên đỉnh.
- * Danh sách liên kết đôi cho phép gỡ một nút trong thời gian hằng số.
+ * Với push("A"), push("B"), push("A"), TreeMap tìm lại nút A.
+ * Danh sách liên kết đôi gỡ A ở dưới B rồi đưa A lên đỉnh.
+ * Hai lần pop tiếp theo trả về A rồi B.
  * Với mỗi phép so sánh khóa tính là O(1), TreeMap bảo đảm push và pop
  * tốn O(log n) trong trường hợp xấu nhất. Bộ nhớ phụ là O(n).
  */

@@ -71,6 +71,10 @@ Ký hiệu `[a b](L,M,R)` là nút 3 của cây 2-3. Trong LLRB, `kR` và `kB` g
 
 Chèn 22 đẩy 16 thành gốc. Chèn 10 tách lá `[2 5 10]` và đưa 5 lên gốc. Chèn 18 đưa 22 lên và làm gốc tách, đẩy 16 lên làm gốc mới. Chèn 50 đưa 45 lên cha chứa 22. Mọi lá của cây 2-3 cuối cùng ở độ sâu 2. Trong LLRB không có link phải đỏ hoặc hai link đỏ nối tiếp, và mọi đường từ gốc đến link rỗng có cùng số nút đen.
 
+## Bài 6 - Chèn vào cây AVL
+
+Chèn lần lượt `30, 10, 20`. Khi chèn 20, nút 30 lệch trái nhưng con trái 10 lệch phải. Xoay trái tại 10 đưa 20 lên làm con trái của 30. Xoay phải tại 30 cho cây `20(10,30)`. Mỗi lần xoay cập nhật chiều cao của nút hạ xuống trước, rồi dùng chiều cao đó để cập nhật nút mới lên trên. [SelfBalancingTree.java](bai6/SelfBalancingTree.java)
+
 ## 3.3.4 - Cận chiều cao cây 2-3
 
 Gọi $h$ là chiều cao theo số cạnh. Cây có tất cả lá cùng độ sâu. Nếu mọi nút là nút 2 thì tầng $i$ có $2^i$ khóa. Đó là số khóa nhỏ nhất tại độ cao $h$ vì mỗi nút có ít nhất một khóa và mỗi nút trong có ít nhất hai con. Tương tự, với toàn nút 3, tầng $i$ có $2\cdot3^i$ khóa và đạt số khóa lớn nhất. Do đó

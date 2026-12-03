@@ -6,7 +6,8 @@ import java.util.regex.Pattern;
 
 public class w3_tailop_25021739 {
     private static final Pattern TOKENS = Pattern.compile(
-            "(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?|[\\p{L}_][\\p{L}\\p{N}_]*|\\S");
+            "(?<operand>(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?"
+            + "|[\\p{L}_][\\p{L}\\p{N}_]*)|\\S");
 
     static int priority(char op) {
         if (op == '+' || op == '-') {
@@ -60,8 +61,7 @@ public class w3_tailop_25021739 {
                     needsOperand = true;
                 }
             } else {
-                require(needsOperand && (Character.isLetterOrDigit(symbol) || symbol == '_'
-                        || symbol == '.' && token.length() > 1));
+                require(needsOperand && tokens.group("operand") != null);
                 postfix.add(token);
                 needsOperand = false;
             }

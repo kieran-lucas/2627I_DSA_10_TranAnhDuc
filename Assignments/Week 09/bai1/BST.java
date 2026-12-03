@@ -4,6 +4,8 @@ import edu.princeton.cs.algs4.StdOut;
 
 import java.util.NoSuchElementException;
 
+// Adapted from BST.java by Robert Sedgewick and Kevin Wayne for exercises 3.2.6 and 3.2.7.
+// https://algs4.cs.princeton.edu/32bst/BST.java.html
 public class BST<Key extends Comparable<Key>, Value> {
     private Node root;
 

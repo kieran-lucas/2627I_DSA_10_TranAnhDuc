@@ -25,7 +25,7 @@ Vì `Digraph` của algs4 chèn vào đầu danh sách kề, các láng giềng 
 
 ## Bài làm thêm - Ba bài về chu trình
 
-- **Phát hiện chu trình có hướng.** [Solution.java](directed-cycle/Solution.java) triển khai DFS với ba trạng thái. Một cạnh tới đỉnh đang nằm trên stack tạo chu trình. Đỉnh đã hoàn tất có thể là đích của nhiều cạnh mà không tạo chu trình. Mỗi cạnh được đọc một lần. API nhận cặp cạnh theo DOCX, và có overload nhận danh sách kề như bản đề trực tuyến hiện tại. Thời gian $O(V+E)$, bộ nhớ $O(V+E)$ khi tính cả danh sách kề dựng từ cặp cạnh.
+- **Phát hiện chu trình có hướng.** Với `0 → 1 → 2 → 0`, DFS gặp lại 0 khi 0 còn trên stack, nên phát hiện chu trình. Nếu đích của cạnh đã được duyệt xong, DFS tiếp tục xét cạnh kế. Hàm nhận cặp cạnh dựng danh sách kề rồi gọi cùng hàm duyệt. Thời gian $O(V+E)$, bộ nhớ phụ $O(V)$ cho DFS và $O(V+E)$ nếu cần dựng danh sách kề. [Solution.java](directed-cycle/Solution.java)
 - **Kiểm tra cây nhị phân.** [Solution.java](validate-binary-tree/Solution.java) kiểm tra mỗi đỉnh có nhiều nhất một cha, có đúng một gốc và duyệt được toàn bộ $n$ đỉnh từ gốc. Một chu trình đi tới được từ gốc sẽ đòi một đỉnh có cha thứ hai. Chu trình ở thành phần rời bị chặn bởi phép đếm đỉnh đã thăm. Thời gian và bộ nhớ $O(n)$.
 - **Tìm nút an toàn.** [Solution.java](eventual-safe-states/Solution.java) đảo các cạnh, bắt đầu từ các đỉnh có bậc ra 0. Khi xác nhận đỉnh hiện tại an toàn, giảm số cạnh chưa chứng minh an toàn của mỗi tiền nhiệm. Một đỉnh trở thành an toàn khi mọi đường đi một bước đều tới đỉnh đã xác nhận. Những đỉnh chưa xử lý còn ít nhất một cạnh sang nhóm chưa xử lý, nên có thể tiếp tục đi tới một chu trình. Duyệt các ID tăng dần để xuất kết quả trong $O(V+E)$ thời gian và bộ nhớ.
 

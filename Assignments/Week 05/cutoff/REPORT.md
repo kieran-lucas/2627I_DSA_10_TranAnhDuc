@@ -1,6 +1,6 @@
 # Week 05 - Thực nghiệm chọn cutoff cho Mergesort
 
-**Chọn cutoff 96 cho bộ dữ liệu đo.** Trong 12 giá trị thử, ngưỡng này có tỷ số thời gian tổng hợp thấp nhất, **0,4738** so với Mergesort chuẩn ở cutoff 1. Với cách tính điểm dưới đây, thời gian còn khoảng 47,4% của mốc đối chiếu. Nếu đầu vào thường giảm dần, kết quả riêng của nhóm đó ủng hộ cutoff **10**.
+Trong lần đo lưu ở `measurements.csv`, cutoff **96** có tỷ số thời gian tổng hợp thấp nhất trong 12 ngưỡng, **0,4738** so với Mergesort chuẩn ở cutoff 1. Nếu đầu vào thường giảm dần, kết quả riêng của nhóm đó trong lần đo này ủng hộ cutoff **10**.
 
 ## Cài đặt
 
@@ -16,7 +16,8 @@ Cutoff 1 cho cây đệ quy của Mergesort chuẩn. Cả hai phiên bản đề
 - Tiến trình thứ $f$ dùng bốn dãy ngẫu nhiên cho mỗi cỡ. Seed của mẫu $s$ là $20\,261\,011+100N+10\,000f+s$ với $s=0,1,2,3$. Dữ liệu được tạo bằng [BenchmarkData.java](<../../Week 04/BenchmarkData.java>), sau đó đóng gói. [data.zip](data.zip) chứa đúng 96 mảng mà các tiến trình đọc lại để đo.
 - Thử các cutoff 1, 4, 7, 10, 12, 16, 24, 32, 48, 64, 96 và 128. Mỗi trong ba JVM chạy bốn vòng khởi động và chín vòng đo cho mọi tổ hợp. Thứ tự workload và cutoff được xáo lại theo seed trong từng vòng. Trong cùng workload, các cutoff nhận bản sao của cùng 12 mảng trong mỗi lượt đo.
 - Đồng hồ đo toàn bộ lời gọi sắp xếp, gồm cấp phát buffer. Đọc ZIP, nhân bản dữ liệu và kiểm tra kết quả với `Arrays.sort` diễn ra ngoài khoảng đo. [measurements.csv](measurements.csv) lưu 9.720 lượt đo, tương ứng 116.640 lần sắp xếp có kiểm tra kết quả.
-- Mỗi lượt lấy số nano giây chia cho 12. Lấy trung vị của chín lượt cho từng cặp workload và cutoff trong cùng JVM, rồi chia cho trung vị của cutoff 1 tương ứng. Điểm tổng hợp là trung bình nhân của các tỷ số, với trọng số ngang nhau cho mỗi tổ hợp loại dữ liệu, kích thước và JVM. Giá trị nhỏ hơn là tốt hơn.
+- Chia thời gian mỗi lượt cho 12 để lấy thời gian trung bình của một lần sắp xếp. Trong từng nhóm cùng loại dữ liệu, kích thước và JVM, lấy trung vị chín lượt để giảm ảnh hưởng của một lượt đo bất thường. Chia trung vị mỗi cutoff cho trung vị cutoff 1 của chính nhóm đó.
+- Điểm tổng hợp là trung bình nhân của các tỷ số. Cách tính này cho mỗi nhóm trọng số bằng nhau trên thang tỷ lệ. Chẳng hạn, nhanh gấp đôi ở một nhóm (0,5) và chậm gấp đôi ở nhóm kia (2) cho điểm chung là 1. Điểm càng nhỏ thì thời gian tương đối càng thấp.
 
 ## Kết quả
 
@@ -47,4 +48,4 @@ Từ thư mục này, chạy `.\run.ps1` để tạo lại `data.zip` và `measu
 
 Chạy `python summarize.py` để tính lại bảng tỷ số từ CSV. Dùng `python summarize.py --plot cutoff.png` để tạo lại hình nếu môi trường có Matplotlib.
 
-Đã kiểm riêng 160.446 lần so sánh với `Arrays.sort` trên mảng nhỏ duyệt toàn bộ tổ hợp, mảng ngẫu nhiên và các giá trị biên int. Bộ kiểm tra cũng xác minh độ dài và cấu trúc 96 dữ liệu trong ZIP, và số lượt đo của mọi tổ hợp.
+Khi chạy lại, `CutoffBenchmark` đối chiếu từng kết quả sắp xếp với `Arrays.sort`. `summarize.py` kiểm tra các nhóm trong CSV có cùng tập cutoff, đủ lượt đo và có cutoff 1 để đối chiếu.

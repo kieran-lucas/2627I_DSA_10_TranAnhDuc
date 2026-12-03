@@ -1,13 +1,15 @@
 # Bài 1 — Khảo sát Insertion Sort
 
-Đo thực tế ngày 11/10/2026 trên Windows, Intel Core 7 245HX, OpenJDK 25.0.4.1.
-Biên dịch với `--release 8`. Mỗi trường hợp khởi động JVM bằng 20 lượt sắp xếp trước khi đo.
+Số liệu ngày 11/10/2026 đến từ `InsertionBenchmark.java` ở commit `df41835` trong
+`Assignments/week4/bai1`. Lần đó chạy trên Windows, Intel Core 7 245HX, OpenJDK 25.0.4.1
+và biên dịch với `--release 8`. Mỗi trường hợp có 20 lượt sắp xếp khởi động trước khi đo.
 Mỗi lần đo dùng mảng mới; chỉ lời gọi `InsertionSort.sort` nằm giữa hai lần gọi
 `System.nanoTime()`. Đọc file, tạo mảng, kiểm tra kết quả và ghi CSV đều nằm ngoài khoảng đo.
 
 File, ngẫu nhiên, giảm dần: 10 lượt mỗi kích thước. Tăng dần và bằng nhau: 100 lượt.
 Dữ liệu ngẫu nhiên có seed cố định theo kích thước và lượt chạy để Bài 2 dùng lại chính xác.
 Trung bình được tính bằng tổng thời gian chia số lượt trong Java.
+Chương trình hiện tại có thêm một vòng khởi động chung và in bảng mới ra stdout.
 
 ## Kết quả
 
@@ -35,6 +37,6 @@ Trung bình được tính bằng tổng thời gian chia số lượt trong Jav
 
 ## Kiểm thử
 
-`InsertionSortTest`: 208 ca đạt, đối chiếu toàn bộ mảng với kết quả tham chiếu.
+`InsertionSortTest.java` ở commit `df41835` đối chiếu 208 mảng với `Arrays.sort`.
 Có mảng rỗng, một phần tử, tăng/giảm dần, bằng nhau, số âm, trùng lặp, biên `int`
 và 200 mảng ngẫu nhiên. Mỗi lượt benchmark cũng kiểm tra mảng đã tăng dần.

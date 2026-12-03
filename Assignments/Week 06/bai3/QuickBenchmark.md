@@ -2,6 +2,8 @@
 
 Đo trên Windows với OpenJDK 25.0.4.1. Cả hai bản Quicksort dùng pivot đầu và partition hai mũi của giáo trình. Phiên bản có shuffle chạy Fisher-Yates với seed xác định lấy từ chỉ số lượt đo. Bản không shuffle giữ thứ tự đầu vào. Hai bản đệ quy vào đoạn nhỏ hơn và dùng vòng lặp cho đoạn còn lại, nên stack tối đa $O(\log N)$ ngay cả khi thời gian xấu nhất là $O(N^2)$.
 
+Bài 6 yêu cầu Lomuto với pivot cuối và in mảng sau mỗi partition theo thứ tự đệ quy trái rồi phải. Ví dụ, với `[3, 1, 2]`, lần partition đầu chọn `2` và in `[1, 2, 3]`. [QuicksortInPlace.java](../bai6/QuicksortInPlace.java)
+
 Cả bốn thuật toán nhận bản sao của cùng dãy ở mỗi lượt, cùng năm loại và bốn kích thước với khảo sát Week 04. Insertion dùng cài đặt Week 04. Merge dùng `Merge.sort` như Week 05. Boxing cho Merge, sao chép mảng, sinh dữ liệu và so kết quả nằm ngoài thời gian đo. Shuffle nằm trong thời gian của bản Quicksort có shuffle. Đảo vị trí chạy bằng cách xoay thứ tự bốn thuật toán qua các lượt. Có 120 lượt khởi động chung và 12 lượt khởi động cho mỗi điều kiện. File, random và giảm dần có 10 lượt đo mỗi cỡ, còn tăng dần và toàn khóa bằng nhau có 100 lượt. Đã đối chiếu 3.680 kết quả đo với `Arrays.sort`.
 
 [Kết quả đo trung bình của đủ 20 điều kiện](QuickBenchmark.csv) dùng đơn vị nano giây. Dưới đây là nhóm $N=8.000$, đổi sang mili giây.

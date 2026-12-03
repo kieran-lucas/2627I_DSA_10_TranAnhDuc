@@ -45,7 +45,20 @@ Cộng chi phí khấu hao của $M$ thao tác được $O(M)$. Stack bắt đ�
 
 ## Chi phí các bài thực hành
 
-Stack dung lượng cố định và stack liên kết có thao tác cơ bản $O(1)$. Queue mảng vòng dung lượng cố định cũng mất $O(1)$ mỗi thao tác. Bản tăng/giảm kích thước tốn $O(1)$ khấu hao, vì giữa hai lần đổi kích thước phải có số thao tác tỉ lệ với số phần tử được chép. Parentheses, chuyển infix sang postfix và tính postfix đều dùng $O(n)$ thời gian và $O(n)$ bộ nhớ phụ theo độ dài đầu vào. Trong infix, toán tử một ngôi dùng token riêng để phần tính postfix biết số toán hạng.
+Stack dung lượng cố định, stack liên kết và queue mảng vòng dung lượng cố định mất $O(1)$ cho mỗi thao tác cơ bản. Với queue tăng giảm kích thước, chi phí là $O(1)$ khấu hao vì giữa hai lần đổi kích thước có đủ thao tác để trả chi phí chép. Kiểm tra ngoặc, chuyển infix và tính postfix đều dùng $O(n)$ thời gian và $O(n)$ bộ nhớ phụ theo độ dài đầu vào.
+
+## 1.3.10 và 1.3.11 - Infix và postfix
+
+Trong `12 + 3 * 4`, giữ `12` thành một token. Khi gặp `*`, dấu `+` còn trong stack vì có độ ưu tiên thấp hơn. Kết quả là `12 3 4 * +`. Dấu `-` đứng ở vị trí đang chờ toán hạng được ghi `u-` để trình tính chỉ lấy một số khỏi stack.
+
+| Infix | Postfix | Giá trị |
+|---|---|---:|
+| `12 + 3 * 4` | `12 3 4 * +` | 24 |
+| `-2 ^ 2` | `2 2 ^ u-` | −4 |
+| `2 ^ -3` | `2 3 u- ^` | 0,125 |
+| `2 ^ 3 ^ 2` | `2 3 2 ^ ^` | 512 |
+
+Khi gặp dấu `^` thứ hai, dấu `^` thứ nhất vẫn chờ trong stack. Do đó `3 ^ 2` được tính trước. Chương trình chuyển đổi cũng nhận tên biến để tạo postfix, còn trình tính nhận toán hạng là số. [Chuyển infix](w3_tailop_25021739.java) · [Tính postfix](EvaluatePostfix.java)
 
 ## Self-printing queue - COS226 Fall 2024, câu 6
 
