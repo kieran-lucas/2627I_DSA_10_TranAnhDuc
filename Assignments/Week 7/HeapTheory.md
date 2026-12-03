@@ -6,7 +6,7 @@ Sau khi đổi 0 thành 77, các phép so sánh theo thứ tự là **(77, 10), 
 
 ## Câu 2 · Delete-max
 
-Đổi 80 với 50 ở vị trí cuối, bỏ 80 rồi chạy `sink` từ gốc. Các cặp theo thứ tự là **(75, 70), (50, 75), (10, 55), (50, 55), (20, 30), (50, 30)**. Mỗi bước chọn con lớn hơn. Khóa 50 xuống dưới 75 rồi 55 và dừng vì lớn hơn 30.
+Sau khi xóa 80, khóa cuối 50 lên gốc. Các cặp được so sánh theo thứ tự **(75, 70), (50, 75), (10, 55), (50, 55), (20, 30), (50, 30)**. Khóa 50 lần lượt xuống dưới 75 và 55 rồi dừng vì 50 > 30.
 
 ## Câu 3 · Kiểm tra hình dạng
 

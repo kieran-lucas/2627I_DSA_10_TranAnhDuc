@@ -1,7 +1,7 @@
 # Câu 6 · Mảng dạng núi
 
-**a. Sắp xếp trong O(n).** Đặt một con trỏ ở đầu mảng và một con trỏ ở cuối. Chúng lần lượt đọc nửa trái theo chiều xuôi và nửa phải theo chiều ngược, nên cả hai dãy đọc được đều tăng dần. Mỗi bước đưa giá trị nhỏ hơn vào kết quả rồi tiến con trỏ tương ứng. Khi một nửa hết, chép phần còn lại của nửa kia. Mỗi phần tử được đọc một lần và ghi một lần, dùng O(n) bộ nhớ cho kết quả.
+**a.** Nửa trái đọc từ đầu và nửa phải đọc từ cuối tạo thành hai dãy tăng dần. Hai con trỏ lần lượt bắt đầu ở 0 và 2n − 1. Mỗi lượt, phần tử nhỏ hơn được ghi vào mảng kết quả và con trỏ tương ứng tiến về giữa. Khi một nửa hết, phần còn lại của nửa kia được chép tiếp. Mỗi con trỏ đi qua n phần tử, nên thời gian và bộ nhớ phụ đều là O(n).
 
-**b. Tạo mảng dạng núi.** Với API `Comparable[]` và mô hình chỉ so sánh, không thể bảo đảm O(n). Nếu tạo dạng núi trong O(n), ghép với ý a sẽ sắp xếp mọi đầu vào bằng so sánh trong O(n), trái với cận dưới Ω(n log n).
+**b.** Với `Comparable[]`, nếu tạo được dạng núi trong O(n) bằng phép so sánh thì ghép với ý a sẽ sắp xếp được mảng bất kỳ trong O(n). Điều này trái với cận dưới Ω(n log n) của sắp xếp bằng so sánh.
 
-Nếu đầu vào là `int` 32 bit và được phép xét bit, có thể dùng radix sort ổn định bốn lượt theo từng byte, đổi bit dấu khi lấy khóa để số âm đứng trước. Sau đó đảo nửa phải của mảng đã sắp. Số lượt là hằng số, nên toàn bộ chạy trong O(n) với O(n) bộ nhớ phụ.
+Với `int` 32 bit, radix sort ổn định qua bốn byte rồi đảo nửa phải của mảng đã sắp sẽ tạo dạng núi. Khi tính khóa radix, đổi bit dấu để số âm đứng trước số không âm. Bốn lượt sắp xếp và một lượt đảo nửa mảng tốn O(n) thời gian và O(n) bộ nhớ phụ.

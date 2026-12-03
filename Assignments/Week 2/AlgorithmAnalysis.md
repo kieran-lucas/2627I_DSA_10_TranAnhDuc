@@ -29,7 +29,7 @@
 
 ## 1.4.7 · Chi phí của ThreeSum
 
-Gọi `C₂ = N(N−1)/2`, `C₃ = N(N−1)(N−2)/6` và `Z` là số bộ ba tìm được. Với cách cài ba vòng chạy trên `i < j < k`, ta có:
+Đặt `C₂ = N(N−1)/2`, `C₃ = N(N−1)(N−2)/6` và gọi Z là số bộ ba có tổng bằng 0. Ba vòng lặp duyệt các chỉ số `i < j < k`.
 
 | Phần | Phép cộng | Phép so sánh |
 |---|---:|---:|
@@ -44,7 +44,7 @@ Mỗi vòng lặp có một phép kiểm tra kết thúc tương ứng với m�
 
 ## 1.4.13 · Bộ nhớ theo mô hình 64 bit
 
-Header đối tượng 16 byte, tham chiếu 8 byte, `int` 4 byte, `double` 8 byte. Kích thước đối tượng làm tròn đến bội số của 8, header mảng là 24 byte. Các trường của thư viện algs4 lấy từ bản JAR trong repository.
+Theo mô hình 64 bit, header đối tượng chiếm 16 byte, header mảng 24 byte, tham chiếu 8 byte, `int` 4 byte và `double` 8 byte. Kích thước mỗi đối tượng được làm tròn lên bội số của 8. Các trường trong bảng là của bản algs4 dùng trong bài.
 
 | Kiểu | Đối tượng chính | Nếu tính cả dữ liệu tham chiếu được sở hữu |
 |---|---:|---|
@@ -60,7 +60,7 @@ Theo mô hình String trong giáo trình, một chuỗi dài L gồm đối tư�
 
 ## 1.4.39 · Tăng số lần thử của DoublingRatio
 
-Chạy `ImprovedDoublingRatio 500 10`, `ImprovedDoublingRatio 500 100` và `ImprovedDoublingRatio 500 1000` trên OpenJDK 25. Mỗi kích thước dùng seed cố định. Sinh dữ liệu và khởi động trước khi tính giờ.
+Thí nghiệm trên OpenJDK 25 gồm 10, 100 và 1.000 lượt cho mỗi cỡ N từ 125 đến 500. Mỗi cỡ N có seed cố định. Thời gian đo chỉ tính các lượt gọi ThreeSum sau khi đã sinh dữ liệu và khởi động JVM.
 
 | Số lượt mỗi N | N = 125 (ms) | N = 250 (ms) | N = 500 (ms) | 250/125 | 500/250 |
 |---:|---:|---:|---:|---:|---:|
@@ -68,4 +68,4 @@ Chạy `ImprovedDoublingRatio 500 10`, `ImprovedDoublingRatio 500 100` và `Impr
 | 100 | 0,140 | 0,550 | 4,540 | 3,93 | 8,25 |
 | 1.000 | 0,084 | 0,488 | 6,720 | 5,81 | 13,77 |
 
-Vét cạn xét số bộ ba bậc ba theo N, nên với N đủ lớn kỳ vọng tỷ số tiến gần 8. Kết quả 8,25 ở nhóm 100 lượt gần dự đoán hơn cả. Tăng số lượt giảm ảnh hưởng của độ phân giải đồng hồ lên giá trị trung bình, nhưng số đo 1.000 lượt cho thấy tỷ số vẫn nhạy với JVM và tải máy. Một lần chạy ở ba kích thước nhỏ chưa đủ để kết luận số lượt nào cho ước lượng ổn định nhất.
+ThreeSum xét Θ(N³) bộ ba, nên tỷ số thời gian khi N tăng gấp đôi được kỳ vọng tiến gần 8. Khi N tăng từ 250 lên 500, tỷ số đo được là 2,43 ở 10 lượt, 8,25 ở 100 lượt và 13,77 ở 1.000 lượt. Trong lần đo này, tăng số lượt không làm tỷ số tiến gần 8 hơn một cách đều đặn.
