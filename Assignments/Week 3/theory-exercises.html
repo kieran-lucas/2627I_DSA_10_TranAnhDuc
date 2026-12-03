@@ -84,15 +84,40 @@ window.Quarto = {
 
 <section id="bài-1" class="level1">
 <h1>Bài 1</h1>
-<ol type="a">
-<li>Ta sẽ chia các lệnh thành các nhóm 3 tương ứng với mỗi lần push output ra ngoài enqueue(0), enqueue(1), dequeue()| enqueue(2), enqueue(3), dequeue()| enqueue(4), enqueue(5), dequeue()| enqueue(6), enqueue(7), dequeue()</li>
-</ol>
-<p>Ta thấy các output lần lượt tương ứng là: 1 2 3 3 4 5 4 5 6 7</p>
-<p>Vậy chuỗi output cuối cùng là: 1 2 3 3 4 5 4 5 6 7</p>
-<ol start="2" type="a">
-<li><p>Trong trường xấu nhất, tức là hàm enqueue vừa kích hoạt việc in ra queue hiện tại, tức là in ra n + 1 phần tử, kết hợp với việc thêm 1 phần tử vào cuối hàng đợi, ta tạm coi thao tác này gồm n + 2 phép tính, tức là có độ phức tạp thời gian <span class="math inline">\(\theta (n)\)</span></p></li>
-<li><p>Ta thấy trường hợp xấu nhất xảy ra khi mọi thao tác đều là enqueue, vì khi đó ta vừa in ra output và vừa làm lượng output được in ra tăng liên tục. Không mất tính tổng quát, ta giả sử $n = 0, khi đó ta sẽ có n/3 lượt in, mỗi lượt in lần lượt 3, 6, 9,…,n.&nbsp; Ta có số lần thực hiện phép tính là n (số lần enqueue) + n/3 * (3 + n)/2 =n^2 + 9n/6 Khi đó, thời gian trên mỗi thao tác là xấp xỉ n + 9/6 Tức là <span class="math inline">\(\theta (n)\)</span></p></li>
-</ol>
+<p><strong>a)</strong> Hàng đợi được in sau mỗi ba thao tác.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Sau thao tác thứ</th>
+<th>Nội dung được in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td><code>1</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td><code>2 3</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">9</td>
+<td><code>3 4 5</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">12</td>
+<td><code>4 5 6 7</code></td>
+</tr>
+</tbody>
+</table>
+<p>Chuỗi kết quả là <code>1 2 3 3 4 5 4 5 6 7</code>.</p>
+<p><strong>b)</strong> Nếu một lần <code>enqueue</code> kích hoạt in, chương trình in cả <span class="math inline">\(n+1\)</span> phần tử trong hàng đợi. Thời gian xấu nhất của một thao tác là <span class="math inline">\(\Theta(n)\)</span>.</p>
+<p><strong>c)</strong> Với <span class="math inline">\(n\)</span> thao tác, có <span class="math inline">\(k = \lfloor n/3 \rfloor\)</span> lượt in. Sau thao tác thứ <span class="math inline">\(3j\)</span>, hàng đợi có nhiều nhất <span class="math inline">\(3j\)</span> phần tử. Dãy toàn <code>enqueue</code> đạt cận này ở mọi lượt in, nên số phần tử được in trong trường hợp xấu nhất là</p>
+<p><span class="math display">\[
+3 + 6 + \cdots + 3k = \frac{3k(k+1)}{2}.
+\]</span></p>
+<p>Tính cả <span class="math inline">\(n\)</span> thao tác trên hàng đợi, tổng chi phí là <span class="math inline">\(\Theta(n^2)\)</span>. Chi phí khấu hao mỗi thao tác là <span class="math inline">\(\Theta(n)\)</span>.</p>
 </section>
 
 </main>
