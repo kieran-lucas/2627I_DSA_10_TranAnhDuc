@@ -1,10 +1,18 @@
 import edu.princeton.cs.algs4.In;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Random;
 
 public class BenchmarkData {
     public static int[] create(String type, int size, int run) {
         if (type.equals("file")) {
-            In input = new In("algs4-data/" + size / 1000 + "Kints.txt");
+            String filename = size / 1000 + "Kints.txt";
+            Path path = Paths.get("algs4-data", filename);
+            if (!Files.isRegularFile(path)) {
+                path = Paths.get("Assignments", "Week 4", "algs4-data", filename);
+            }
+            In input = new In(path.toString());
             int[] values = input.readAllInts();
             input.close();
             if (values.length != size) {

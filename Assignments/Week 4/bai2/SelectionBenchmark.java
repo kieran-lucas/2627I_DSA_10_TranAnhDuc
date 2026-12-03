@@ -1,6 +1,3 @@
-import edu.princeton.cs.algs4.In;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.Locale;
 import java.util.Random;
@@ -12,22 +9,12 @@ public class SelectionBenchmark {
     private static final int RUNS_PER_BLOCK = 20;
     private static final int RUNS = BLOCKS * RUNS_PER_BLOCK;
 
-    public static void main(String[] args) throws Exception {
+    public static void main(String[] args) {
         Locale.setDefault(Locale.US);
-        Path data = Path.of("build", "princeton-data", "algs4-data");
-        if (!Files.isRegularFile(data.resolve("1Kints.txt"))) {
-            data = Path.of("algs4-data");
-        }
         int[][] files = new int[SIZES.length][];
         for (int i = 0; i < SIZES.length; i++) {
-            In input = new In(data.resolve(SIZES[i] / 1000 + "Kints.txt").toString());
-            files[i] = input.readAllInts();
-            input.close();
-            if (files[i].length != SIZES[i]) {
-                throw new IllegalStateException("Unexpected file size");
-            }
+            files[i] = BenchmarkData.create("file", SIZES[i], 0);
         }
-        System.out.println("Existing data: " + data.toAbsolutePath());
         System.out.println("Java: " + System.getProperty("java.version"));
         System.out.println("VM: " + System.getProperty("java.vm.name"));
         System.out.println("Input seed: 20261011L + N * 100L + run, run = 0..99");
