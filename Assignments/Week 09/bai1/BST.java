@@ -12,6 +12,8 @@ public class BST<Key extends Comparable<Key>, Value> {
         private Value val;
         private Node left, right;
         private int size;
+        private int height;
+        private long pathLength;
 
         public Node(Key key, Value val, int size) {
             this.key = key;
@@ -70,7 +72,7 @@ public class BST<Key extends Comparable<Key>, Value> {
         if      (cmp < 0) node.left  = put(node.left,  key, val);
         else if (cmp > 0) node.right = put(node.right, key, val);
         else              node.val   = val;
-        node.size = 1 + size(node.left) + size(node.right);
+        update(node);
         return node;
     }
 
@@ -83,7 +85,7 @@ public class BST<Key extends Comparable<Key>, Value> {
     private Node deleteMin(Node node) {
         if (node.left == null) return node.right;
         node.left = deleteMin(node.left);
-        node.size = size(node.left) + size(node.right) + 1;
+        update(node);
         return node;
     }
 
@@ -96,7 +98,7 @@ public class BST<Key extends Comparable<Key>, Value> {
     private Node deleteMax(Node node) {
         if (node.right == null) return node.left;
         node.right = deleteMax(node.right);
-        node.size = size(node.left) + size(node.right) + 1;
+        update(node);
         return node;
     }
 
@@ -120,7 +122,7 @@ public class BST<Key extends Comparable<Key>, Value> {
             node.right = deleteMin(temp.right);
             node.left = temp.left;
         }
-        node.size = size(node.left) + size(node.right) + 1;
+        update(node);
         return node;
     }
 
@@ -263,6 +265,42 @@ public class BST<Key extends Comparable<Key>, Value> {
     private int height(Node node) {
         if (node == null) return -1;
         return 1 + Math.max(height(node.left), height(node.right));
+    }
+
+    /** Version of height() maintained on each update (3.2.6). */
+    public int heightCached() {
+        return cachedHeight(root);
+    }
+
+    private int cachedHeight(Node node) {
+        return node == null ? -1 : node.height;
+    }
+
+    /** Average comparisons of a successful lookup, by a full traversal (3.2.7). */
+    public double avgCompares() {
+        return root == null ? 0.0 : 1.0 + (double) pathLength(root, 0) / size();
+    }
+
+    private long pathLength(Node node, int depth) {
+        if (node == null) return 0;
+        return depth + pathLength(node.left, depth + 1) + pathLength(node.right, depth + 1);
+    }
+
+    /** The same average using the internal path length stored at the root. */
+    public double avgComparesCached() {
+        return root == null ? 0.0 : 1.0 + (double) root.pathLength / size();
+    }
+
+    private long cachedPathLength(Node node) {
+        return node == null ? 0 : node.pathLength;
+    }
+
+    private void update(Node node) {
+        int descendants = size(node.left) + size(node.right);
+        node.size = descendants + 1;
+        node.height = 1 + Math.max(cachedHeight(node.left), cachedHeight(node.right));
+        // Each descendant is one edge farther from node than from its child root.
+        node.pathLength = descendants + cachedPathLength(node.left) + cachedPathLength(node.right);
     }
 
     public Iterable<Key> levelOrder() {

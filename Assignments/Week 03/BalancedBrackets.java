@@ -3,13 +3,13 @@ import edu.princeton.cs.algs4.StdIn;
 import edu.princeton.cs.algs4.StdOut;
 
 public class BalancedBrackets {
-    private static boolean isBalanced(String text) {
+    static boolean isBalanced(String text) {
         Stack<Character> openings = new Stack<>();
         for (int i = 0; i < text.length(); i++) {
             char bracket = text.charAt(i);
             if (bracket == '(' || bracket == '[' || bracket == '{') {
                 openings.push(bracket);
-            } else {
+            } else if (bracket == ')' || bracket == ']' || bracket == '}') {
                 if (openings.isEmpty()) {
                     return false;
                 }

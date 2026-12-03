@@ -1,4 +1,5 @@
 import edu.princeton.cs.algs4.*;
+import java.util.NoSuchElementException;
 
 public class LinkedStackOfStrings {
     private Node first = null;
@@ -19,5 +20,12 @@ public class LinkedStackOfStrings {
         String item = first.item;
         first = first.next;
         return item;
+    }
+
+    public String peek() {
+        if (isEmpty()) {
+            throw new NoSuchElementException("Stack is empty");
+        }
+        return first.item;
     }
 }

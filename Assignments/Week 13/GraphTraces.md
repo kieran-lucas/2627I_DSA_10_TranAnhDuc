@@ -85,3 +85,32 @@ Vòng ngoài xét các đỉnh từ 0 đến 11. Mỗi khi gặp một đỉnh c
 | 9 | 9 | 2 |
 
 Các đỉnh còn lại đã được đánh dấu khi vòng ngoài xét đến. Kết quả có **3 thành phần liên thông** và mảng `id[0..11]` là `[0, 1, 0, 0, 1, 0, 0, 1, 1, 2, 0, 1]`.
+
+## 4.1.10 - Một đỉnh có thể xóa mà vẫn liên thông
+
+Chạy DFS từ 0 trên đồ thị vô hướng liên thông. Các cạnh lần đầu tới một đỉnh tạo thành cây khung. Chọn đỉnh được khám phá cuối cùng. Nó không thể có con trong cây DFS vì bất kỳ con nào cũng phải được khám phá sau nó. Khi xóa một lá khỏi cây khung, cây còn lại vẫn nối tất cả các đỉnh còn lại, và mọi cạnh của cây còn lại cũng thuộc đồ thị đã xóa đỉnh. Do đó đồ thị vẫn liên thông. Nếu đầu vào chỉ có đỉnh 0, hàm trả 0 vì không còn cặp đỉnh nào bị mất đường nối.
+
+[RemovableVertex.java](4.1.10/RemovableVertex.java) dùng stack các iterator để duyệt đúng thứ tự danh sách kề và lưu đỉnh được khám phá cuối. Thời gian $O(V+E)$ và bộ nhớ phụ $O(V)$. Trên tinyGex2 chưa nối lại các thành phần, đồ thị không liên thông nên hàm báo lỗi. Nếu xét riêng thành phần chứa 0 thì đỉnh được chọn là 2.
+
+## 4.1.13 - BreadthFirstPaths.distTo()
+
+[BreadthFirstPaths.java](4.1.13/BreadthFirstPaths.java) gán `distance[source] = 0` trước khi enqueue. Khi duyệt cạnh `v-w` đến đỉnh chưa thăm, lưu `previous[w] = v` và `distance[w] = distance[v] + 1`. FIFO xử lý đỉnh theo lớp, nên lần gán đầu tiên là số cạnh ít nhất. Ví dụ trên tinyGex2, từ 0 tới 10 có khoảng cách 2 qua `0 → 5 → 10`. Đỉnh 9 không tới được nên có `Integer.MAX_VALUE` và `pathTo(9)` trả `null`.
+
+Tiền xử lý mất $O(V+E)$ và bộ nhớ phụ $O(V)$. Mỗi lần gọi `distTo` đọc đúng một ô mảng sau kiểm tra chỉ số, mất $O(1)$.
+
+## 4.1.20 - Tìm chu trình trong tinyGex2
+
+Giai đoạn kiểm tra cạnh tự nối và cạnh song song của lớp Cycle không phát hiện cạnh như vậy. Sau đó, DFS duyệt theo danh sách kề 4.1.2. Trong bảng, stack ghi gốc đến đỉnh đang xét, còn đỉnh cha là đối số thứ nhất của DFS.
+
+| Stack DFS | Đỉnh cha của đỉnh cuối | Các láng giềng xét trước khi đi tiếp | edgeTo mới |
+|---|---:|---|---|
+| 0 | -1 | 5 chưa thăm | edgeTo[5]=0 |
+| 0,5 | 0 | 0 là cha, 10 chưa thăm | edgeTo[10]=5 |
+| 0,5,10 | 5 | 5 là cha, 3 chưa thăm | edgeTo[3]=10 |
+| 0,5,10,3 | 10 | 10 là cha, 6 chưa thăm | edgeTo[6]=3 |
+| 0,5,10,3,6 | 3 | 2 chưa thăm | edgeTo[2]=6 |
+| 0,5,10,3,6,2 | 6 | 5 đã thăm và khác cha 6 | Cạnh ngược 2-5 |
+
+Đã đánh dấu 0, 5, 10, 3, 6, 2 tại thời điểm tìm thấy. Lần theo `edgeTo` từ 2 về 5 và đóng bằng cạnh 5-2, thu được chu trình `2 → 5 → 10 → 3 → 6 → 2` theo thứ tự iterator của stack Cycle. Sau khi tìm thấy chu trình, code không phát hiện thêm đỉnh trong nhánh DFS đang xét. Vòng ngoài vẫn có thể gọi DFS cho các đỉnh chưa đánh dấu, nhưng chu trình đầu tiên giữ nguyên.
+
+Bậc tăng xấu nhất của constructor là $\Theta(V+E)$. Các lượt kiểm tra self-loop và cạnh song song quét các danh sách kề, và DFS tốn nhiều nhất $O(V+E)$. Một rừng không có chu trình buộc giai đoạn duyệt xét mọi đỉnh và cạnh của rừng. [Cycle.java](https://algs4.cs.princeton.edu/41graph/Cycle.java.html), [tinyGex2.txt](https://algs4.cs.princeton.edu/41graph/tinyGex2.txt).

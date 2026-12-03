@@ -60,3 +60,68 @@ Mảng ban đầu là `E A S Y Q U E S T I O N`. Chỉ số bắt đầu từ 0.
 | `(9, 10, 11)` | `A E Q S U Y E S T I N O` |
 | `(6, 8, 11)` | `A E Q S U Y E I N O S T` |
 | `(0, 5, 11)` | `A E E I N O Q S S T U Y` |
+
+## 2.2.3 - Vết chạy Mergesort bottom-up
+
+Bắt đầu với `E A S Y Q U E S T I O N`. Mỗi vòng ghép hai run kề nhau, lần lượt với độ dài run $1,2,4,8$. Chỉ số bắt đầu từ 0. Khi hai khóa bằng nhau, lấy khóa ở run trái trước.
+
+| Độ dài run | merge(lo, mid, hi) | Toàn bộ mảng sau merge |
+|---:|---|---|
+| 1 | (0, 0, 1) | `A E S Y Q U E S T I O N` |
+| 1 | (2, 2, 3) | `A E S Y Q U E S T I O N` |
+| 1 | (4, 4, 5) | `A E S Y Q U E S T I O N` |
+| 1 | (6, 6, 7) | `A E S Y Q U E S T I O N` |
+| 1 | (8, 8, 9) | `A E S Y Q U E S I T O N` |
+| 1 | (10, 10, 11) | `A E S Y Q U E S I T N O` |
+| 2 | (0, 1, 3) | `A E S Y Q U E S I T N O` |
+| 2 | (4, 5, 7) | `A E S Y E Q S U I T N O` |
+| 2 | (8, 9, 11) | `A E S Y E Q S U I N O T` |
+| 4 | (0, 3, 7) | `A E E Q S S U Y I N O T` |
+| 8 | (0, 7, 11) | `A E E I N O Q S S T U Y` |
+
+Ở vòng độ dài 4, run `I N O T` ở cuối đã đúng thứ tự và đứng riêng. Vòng độ dài 8 trộn run đó với tám phần tử đầu.
+
+## 2.2.5 - Kích thước các lần merge khi N = 39
+
+Mỗi số bên dưới là tổng độ dài hai đoạn truyền vào một lần `merge`. Đoạn dài 1 không gọi `merge`.
+
+**Top-down.** Đoạn gốc tách thành nửa trái dài 20 và nửa phải dài 19. Xử lý đệ quy trái trước, phải sau, rồi trộn hai nửa. Với mỗi đoạn dài $m$, hai đoạn con có độ dài $\lceil m/2\rceil$ và $\lfloor m/2\rfloor$.
+
+| Phần đang xử lý | Kích thước các lần merge theo thứ tự gọi |
+|---|---|
+| Nửa trái dài 20 | `2 3 2 5 2 3 2 5 10 2 3 2 5 2 3 2 5 10 20` |
+| Nửa phải dài 19 | `2 3 2 5 2 3 2 5 10 2 3 2 5 2 2 4 9 19` |
+| Trộn hai nửa gốc | `39` |
+
+**Bottom-up.** Duyệt từ trái sang phải ở mỗi lượt. Một run cuối đứng riêng được giữ nguyên. Nếu run cuối ghép được với run trước nhưng bị ngắn hơn độ dài chuẩn, lấy đúng số phần tử còn lại. Ký hiệu $\times$ trong bảng là số lần lặp.
+
+| Độ dài run chuẩn | Kích thước các lần merge theo thứ tự | Cặp độ dài được ghép |
+|---:|---|---|
+| 1 | $2\times 19$ | 19 cặp $(1,1)$, một run dài 1 đứng riêng |
+| 2 | $4\times 9$, rồi 3 | 9 cặp $(2,2)$, rồi $(2,1)$ |
+| 4 | $8\times 4$, rồi 7 | 4 cặp $(4,4)$, rồi $(4,3)$ |
+| 8 | $16\times 2$ | 2 cặp $(8,8)$, một run dài 7 đứng riêng |
+| 16 | 32 | $(16,16)$, một run dài 7 đứng riêng |
+| 32 | 39 | $(32,7)$ |
+
+Mỗi cách có 38 lần merge, vì mỗi lần ghép hai run thành một và cuối cùng chỉ còn một run từ 39 phần tử ban đầu.
+
+## 2.2.7 - Số phép so sánh xấu nhất tăng theo N
+
+Gọi $C(N)$ là số lần so sánh khóa tối đa của Mergesort top-down chuẩn trên mảng $N$ phần tử. Với hai nửa có tổng độ dài $N$, một lần trộn dùng nhiều nhất $N-1$ so sánh. Cận này đạt được khi hai khóa lớn nhất thuộc về hai nửa khác nhau. Khi đó sau $N-2$ lượt lấy khóa, hai nửa vẫn còn mỗi bên một khóa để so sánh. Chọn tập khóa của hai nửa theo điều kiện đó, rồi sắp các khóa trong mỗi nửa theo một hoán vị đạt trường hợp xấu nhất của bài con. Cách chọn này có thể thực hiện đồng thời tại mọi nút đệ quy vì chỉ cần giữ thứ tự tương đối của khóa trong mỗi nửa.
+
+Do đó $C(0)=C(1)=0$ và với $N\ge 2$,
+
+$$
+C(N)=C(\lceil N/2\rceil)+C(\lfloor N/2\rfloor)+N-1.
+$$
+
+Đặt $D(N)=C(N+1)-C(N)$. Với $N\ge 2$, đặt $k=\lfloor N/2\rfloor$. Khi $N$ tăng thêm một, kích thước hai bài con chuyển từ $(k,k)$ sang $(k+1,k)$ nếu $N$ chẵn, hoặc từ $(k+1,k)$ sang $(k+1,k+1)$ nếu $N$ lẻ. Cả hai trường hợp đều cho $D(N)=D(k)+1$. Ta có $D(1)=1$. Vì $1\le k<N$, quy nạp cho $D(N)>0$ với mọi $N>0$.
+
+Số so sánh trên một đầu vào cụ thể còn phụ thuộc thứ tự khóa. Chẳng hạn trường hợp xấu nhất ở $N=8$ là 17, còn mảng tăng dần ở $N=9$ dùng 16. Tính đơn điệu ở đây áp dụng cho $C(N)$ theo mô hình trường hợp xấu nhất.
+
+## 2.2.8 - Bỏ merge khi hai nửa đã theo thứ tự
+
+Xét đầu vào đã sắp xếp không giảm. Ở mọi đoạn `a[lo..hi]` dài ít nhất 2, hai phần tử ngay hai bên chỗ tách thỏa `a[mid] <= a[mid+1]`. Hai lời gọi đệ quy giữ nguyên mảng vì điều kiện này cũng đúng tại mọi đoạn con. Mỗi nút trong của cây đệ quy do đó chỉ thực hiện một so sánh khóa và bỏ qua `merge()`.
+
+Cây đệ quy có $N$ lá ứng với các đoạn dài 1. Mỗi nút trong có đúng hai con nên có $N-1$ nút trong. Thuật toán thực hiện chính xác $N-1$ phép so sánh khóa với $N\ge 1$, tức $\Theta(N)$ khi $N$ tăng. Với cài đặt dùng một mảng phụ chung, tổng thời gian trên đầu vào này cũng là $\Theta(N)$ vì không có lần trộn nào để chép dữ liệu. Mảng rỗng và mảng một phần tử đều không có so sánh khóa.

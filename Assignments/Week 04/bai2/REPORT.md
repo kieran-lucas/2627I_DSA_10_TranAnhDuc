@@ -60,3 +60,17 @@ Mỗi lượt benchmark kiểm tra mảng tăng dần. Đã đối chiếu đủ
 
 `Selection.java` cũ có phương thức khai báo lồng trong `sort`, lời gọi `compareTo` sai,
 thiếu kiểu tham số/biến tạm. Đã thay bằng hai vòng `for` và phép đổi chỗ cơ bản.
+
+## 2.1.7 - Mảng sắp xếp giảm dần
+
+Xét $N$ khóa phân biệt theo thứ tự giảm dần. Selection và Insertion chuẩn đều gọi phép so sánh khóa đúng $\binom{N}{2}$ lần. Selection chủ động quét toàn đoạn chưa sắp. Với Insertion chuẩn, ở lần chèn $i$, khóa mới nhỏ hơn cả $i$ khóa phía trước, nên vòng trong dừng tại biên sau đúng $i$ phép so sánh khóa.
+
+| Cài đặt | So sánh khóa | Đổi chỗ hoặc dịch |
+|---|---:|---|
+| Selection trong giáo trình | $\binom{N}{2}$ | $N$ lần gọi `exch`, gồm $\lfloor N/2\rfloor$ lần đổi hai vị trí khác nhau. |
+| Insertion trong giáo trình | $\binom{N}{2}$ | $\binom{N}{2}$ lần đổi hai ô kề nhau. |
+| Insertion dùng trong benchmark | $\binom{N}{2}$ | $\binom{N}{2}$ lần dịch khóa sang phải và $N-1$ lần ghi khóa đang chèn vào chỗ trống. |
+
+Selection chuẩn chỉ cần đổi thực sự các cặp đối xứng từ hai đầu. Phép đổi để đặt khóa nhỏ nhất cũng đưa khóa lớn nhất còn lại vào vị trí cuối của đoạn tương ứng. Khi phần giữa đã đúng thứ tự, các lượt quét còn lại chỉ đổi một ô với chính nó.
+
+Theo mô hình đếm thao tác của giáo trình, chọn **Selection Sort** vì hai phương pháp có cùng số so sánh và Selection dùng ít lần đổi chỗ hơn. Cả hai vẫn có thời gian $\Theta(N^2)$. Kết quả đo của [benchmark Insertion](../bai1/REPORT.md) và kết quả Selection ở trên phụ thuộc cài đặt, nhất là khác biệt giữa đổi chỗ và dịch một chiều.

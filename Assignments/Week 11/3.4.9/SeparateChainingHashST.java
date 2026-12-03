@@ -3,6 +3,8 @@ import java.util.List;
 import java.util.Objects;
 
 public class SeparateChainingHashST<Key, Value> {
+    private static final int DEFAULT_CAPACITY = 4;
+
     private static class Node<Key, Value> {
         final Key key;
         Value value;
@@ -15,21 +17,26 @@ public class SeparateChainingHashST<Key, Value> {
         }
     }
 
-    private final List<Node<Key, Value>> buckets;
+    private List<Node<Key, Value>> buckets;
     private int size;
 
     public SeparateChainingHashST() {
-        this(4);
+        this(DEFAULT_CAPACITY);
     }
 
     public SeparateChainingHashST(int capacity) {
         if (capacity <= 0) {
             throw new IllegalArgumentException("Capacity must be positive");
         }
-        buckets = new ArrayList<>(capacity);
+        buckets = emptyBuckets(capacity);
+    }
+
+    private List<Node<Key, Value>> emptyBuckets(int capacity) {
+        List<Node<Key, Value>> result = new ArrayList<>(capacity);
         for (int i = 0; i < capacity; i++) {
-            buckets.add(null);
+            result.add(null);
         }
+        return result;
     }
 
     private int bucket(Key key) {
@@ -38,6 +45,24 @@ public class SeparateChainingHashST<Key, Value> {
 
     public int size() {
         return size;
+    }
+
+    public boolean isEmpty() {
+        return size == 0;
+    }
+
+    public boolean contains(Key key) {
+        return get(key) != null;
+    }
+
+    public Iterable<Key> keys() {
+        List<Key> result = new ArrayList<>(size);
+        for (Node<Key, Value> first : buckets) {
+            for (Node<Key, Value> node = first; node != null; node = node.next) {
+                result.add(node.key);
+            }
+        }
+        return result;
     }
 
     public Value get(Key key) {
@@ -62,7 +87,11 @@ public class SeparateChainingHashST<Key, Value> {
                 return;
             }
         }
-        buckets.set(index, new Node<>(key, value, first));
+        if (size >= 10L * buckets.size()) {
+            resize(Math.multiplyExact(2, buckets.size()));
+            index = bucket(key);
+        }
+        buckets.set(index, new Node<>(key, value, buckets.get(index)));
         size++;
     }
 
@@ -77,9 +106,27 @@ public class SeparateChainingHashST<Key, Value> {
                     previous.next = node.next;
                 }
                 size--;
+                if (buckets.size() > DEFAULT_CAPACITY && size <= 2L * buckets.size()) {
+                    resize(Math.max(DEFAULT_CAPACITY, buckets.size() / 2));
+                }
                 return;
             }
             previous = node;
+        }
+    }
+
+    private void resize(int capacity) {
+        List<Node<Key, Value>> oldBuckets = buckets;
+        buckets = emptyBuckets(capacity);
+        for (Node<Key, Value> first : oldBuckets) {
+            Node<Key, Value> node = first;
+            while (node != null) {
+                Node<Key, Value> next = node.next;
+                int index = bucket(node.key);
+                node.next = buckets.get(index);
+                buckets.set(index, node);
+                node = next;
+            }
         }
     }
 }
