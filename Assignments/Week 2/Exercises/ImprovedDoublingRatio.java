@@ -17,6 +17,7 @@ public class ImprovedDoublingRatio {
             throw new IllegalArgumentException("Maximum N must be at least 125 and trials positive");
         }
         int[] warmup = new int[125];
+        StdRandom.setSeed(2627L);
         for (int index = 0; index < warmup.length; index++) {
             warmup[index] = StdRandom.uniformInt(-1000000, 1000000);
         }
@@ -26,6 +27,7 @@ public class ImprovedDoublingRatio {
         StdOut.println("N trials average(s) doubling-ratio");
         double previous = Double.NaN;
         for (int size = 125; size <= maximum; size *= 2) {
+            StdRandom.setSeed(2627L + size);
             int[][] inputs = new int[trials][size];
             for (int trial = 0; trial < trials; trial++) {
                 for (int index = 0; index < size; index++) {
