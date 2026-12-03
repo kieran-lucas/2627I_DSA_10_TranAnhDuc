@@ -46,3 +46,43 @@ Cộng chi phí khấu hao của $M$ thao tác được $O(M)$. Stack bắt đ�
 ## Chi phí các bài thực hành
 
 Stack dung lượng cố định và stack liên kết có thao tác cơ bản $O(1)$. Queue mảng vòng dung lượng cố định cũng mất $O(1)$ mỗi thao tác. Bản tăng/giảm kích thước tốn $O(1)$ khấu hao, vì giữa hai lần đổi kích thước phải có số thao tác tỉ lệ với số phần tử được chép. Parentheses, chuyển infix sang postfix và tính postfix đều dùng $O(n)$ thời gian và $O(n)$ bộ nhớ phụ theo độ dài đầu vào. Trong infix, toán tử một ngôi dùng token riêng để phần tính postfix biết số toán hạng.
+
+## Self-printing queue - COS226 Fall 2024, câu 6
+
+**a)** Hàng đợi được in sau mỗi ba thao tác.
+
+| Sau thao tác thứ | Nội dung được in |
+|---:|---|
+| 3 | `1` |
+| 6 | `2 3` |
+| 9 | `3 4 5` |
+| 12 | `4 5 6 7` |
+
+Chuỗi kết quả là `1 2 3 3 4 5 4 5 6 7`.
+
+**b)** Nếu một lần `enqueue` kích hoạt in, chương trình in cả $n+1$ phần tử trong hàng đợi. Thời gian xấu nhất của một thao tác là $\Theta(n)$.
+
+**c)** Với $n$ thao tác, có $k = \lfloor n/3 \rfloor$ lượt in. Sau thao tác thứ $3j$, hàng đợi có nhiều nhất $3j$ phần tử. Dãy toàn `enqueue` đạt cận này ở mọi lượt in, nên số phần tử được in trong trường hợp xấu nhất là
+
+$$
+3 + 6 + \cdots + 3k = \frac{3k(k+1)}{2}.
+$$
+
+Tính cả $n$ thao tác trên hàng đợi, tổng chi phí là $\Theta(n^2)$. Chi phí khấu hao mỗi thao tác là $\Theta(n)$.
+
+## Bài 1 - Thử nghiệm các cài đặt Stack và Queue
+
+Cả bốn chương trình đọc cùng dãy từ stdin. Mỗi dấu `-` tương ứng với một lần lấy phần tử ra.
+
+```text
+to be or not to - be - - that - - - is
+```
+
+| Lớp mẫu trong `edu.princeton.cs.algs4` | Kết quả chạy |
+|---|---|
+| Stack | `to be not that or be (2 left on stack)` |
+| ResizingArrayStack | `to be not that or be (2 left on stack)` |
+| Queue | `to be or not to be (2 left on queue)` |
+| ResizingArrayQueue | `to be or not to be (2 left on queue)` |
+
+Hai bản stack in cùng thứ tự LIFO. Hai bản queue in cùng thứ tự FIFO. Kết thúc mỗi lượt còn hai phần tử trong cấu trúc.

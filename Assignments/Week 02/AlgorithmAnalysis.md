@@ -57,15 +57,3 @@ Theo mô hình 64 bit, header đối tượng chiếm 16 byte, header mảng 24 
 | Double | 24 B, một double | 24 B |
 
 Theo mô hình String trong giáo trình, một chuỗi dài L gồm đối tượng 40 byte và mảng char cỡ `24 + 2L` byte trước khi làm tròn. Dữ liệu do đối tượng khác sở hữu chỉ tính phần tham chiếu đã có trong cột thứ hai. Trường static thuộc lớp, không tính cho mỗi đối tượng.
-
-## 1.4.39 · Tăng số lần thử của DoublingRatio
-
-Thí nghiệm trên OpenJDK 25 gồm 10, 100 và 1.000 lượt cho mỗi cỡ N từ 125 đến 500. Mỗi cỡ N có seed cố định. Thời gian đo chỉ tính các lượt gọi ThreeSum sau khi đã sinh dữ liệu và khởi động JVM.
-
-| Số lượt mỗi N | N = 125 (ms) | N = 250 (ms) | N = 500 (ms) | 250/125 | 500/250 |
-|---:|---:|---:|---:|---:|---:|
-| 10 | 0,400 | 1,400 | 3,400 | 3,50 | 2,43 |
-| 100 | 0,140 | 0,550 | 4,540 | 3,93 | 8,25 |
-| 1.000 | 0,084 | 0,488 | 6,720 | 5,81 | 13,77 |
-
-ThreeSum xét Θ(N³) bộ ba, nên tỷ số thời gian khi N tăng gấp đôi được kỳ vọng tiến gần 8. Khi N tăng từ 250 lên 500, tỷ số đo được là 2,43 ở 10 lượt, 8,25 ở 100 lượt và 13,77 ở 1.000 lượt. Trong lần đo này, tăng số lượt không làm tỷ số tiến gần 8 hơn một cách đều đặn.

@@ -89,3 +89,64 @@ Vì $256\equiv1\pmod{255}$, sau khi đọc ký tự thứ $i$ ta có $h_i\equiv 
 ## 3.4.2 - Cài trực tiếp các danh sách nối chuỗi
 
 [SeparateChainingHashST.java](3.4.9/SeparateChainingHashST.java) lưu đầu mỗi danh sách ngay trong bảng bucket. Mỗi nút giữ key, value và nút kế. Cập nhật key thay value tại đúng nút. Khi thay dung lượng, duyệt tất cả nút và nối lại theo chỉ số băm mới. Resize tốn $O(M+N)$ với $M$ bucket và $N$ mục. Get, put và delete có chi phí kỳ vọng khấu hao $O(1)$ khi phân bố băm đều, và có thể dò $O(N)$ nút khi mọi key va chạm.
+
+## Bài 1 - Chạy thử hai bảng băm
+
+Dãy khóa trong `tinyST.txt` là `S E A R C H E X A M P L E`, đánh số từ 0.
+
+| Bảng băm | Thứ tự in khóa |
+|---|---|
+| `SeparateChainingHashST` | L H P M X A E S C R |
+| `LinearProbingHashST` | E A C L M H P S R X |
+
+Cả hai bảng lưu cùng các cặp khóa-giá trị.
+
+| Khóa | A | C | E | H | L | M | P | R | S | X |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Giá trị | 8 | 4 | 12 | 5 | 11 | 9 | 10 | 3 | 0 | 7 |
+
+Khóa lặp giữ chỉ số của lần xuất hiện cuối. Chẳng hạn, E xuất hiện ở các vị trí 1, 6 và 12 nên cuối cùng có giá trị 12.
+
+## Bài 3 - Vết bảng băm
+
+Hàm băm cho bảng 17 ô là `h(k) = k mod 17`.
+
+### a. Linear probing
+
+| Khóa chèn | Vị trí đã dò | Vị trí đặt |
+|---:|---|---:|
+| 3 | 3 | 3 |
+| 13 | 13 | 13 |
+| 6 | 6 | 6 |
+| 7 | 7 | 7 |
+| 23 | 6 → 7 → 8 | 8 |
+| 16 | 16 | 16 |
+| 33 | 16 → 0 | 0 |
+
+Các ô còn lại rỗng. Vết tìm **6** là `6`, vết tìm **33** là `16 → 0`. Vết tìm **40** là `6 → 7 → 8 → 9`. Ô 9 rỗng nên bảng không chứa 40.
+
+### b. Separate chaining
+
+Khóa mới đứng đầu danh sách trong cùng bucket.
+
+| Bucket | Thay đổi khi chèn |
+|---:|---|
+| 3 | 3 |
+| 13 | 13 |
+| 6 | 6, sau đó 23 → 6 |
+| 7 | 7 |
+| 16 | 16, sau đó 33 → 16 |
+
+Tìm **6** trong bucket 6 phải đi qua 23. Tìm **33** gặp ngay đầu bucket 16. Tìm **40** trong bucket 6 đi hết 23 → 6 mà không gặp khóa.
+
+## Bài 5 - So sánh ba cách tìm Missing Numbers
+
+Đặt `n = |A|`, `m = |B|`, u là số giá trị phân biệt, r là số giá trị cần in và `R = max(B) - min(B) + 1 ≤ 101`.
+
+| Cách | Thời gian | Bộ nhớ |
+|---|---|---|
+| HashMap | O(n + m + u + r log r) kỳ vọng. Hai lượt đếm tốn O(n + m), duyệt bảng tốn O(u) và sắp r kết quả tốn O(r log r). | O(u + r) |
+| Sort | O(n log n + m log m) để sắp xếp, cộng O(n + m) để đối chiếu hai dãy. | O(n + m) cho hai mảng, cộng bộ nhớ của phép sắp xếp. |
+| Counting Sort | O(n + m + R). Hai lượt đếm tốn O(n + m), duyệt miền giá trị tốn O(R). | O(101) cho mảng đếm. |
+
+Các mức bộ nhớ trong bảng chưa tính chuỗi đầu ra. Hai khóa phân biệt trong miền của B có hiệu tuyệt đối từ 1 đến 100, nên chúng có phần dư khác nhau modulo 101. Vì vậy mảng 101 ô lưu được tần suất riêng của từng khóa.

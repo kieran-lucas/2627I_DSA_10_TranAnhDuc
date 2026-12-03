@@ -6,10 +6,10 @@ Kiểm toán sau triển khai trên cây làm việc local ngày 04/12/2026, d�
 
 - **281 bài duy nhất** trong ngân hàng hợp lệ. Có thêm 41 mục ngoài phạm vi được ghi ở phần IV, tổng cộng 322 dòng kiểm kê.
 - **Theory-only 174**, **Code-only 91**, **Hybrid 15**, **Unclassified 1**.
-- **183 COMPLETE**, **0 PARTIAL**, **97 NOT_STARTED**, **1 UNVERIFIED**.
-- **Theory Coverage 62.96%** (119/189 thành phần) và **Code Coverage 71.70%** (76/106 thành phần).
-- **Độ phủ nghiêm ngặt 65.12%**. **Độ phủ đã thực hiện 65.12%**.
-- **Bài chính 74/74 COMPLETE**. Đã hoàn thành 51 bài trước đó NOT_STARTED và nâng đủ 11 bài PARTIAL lên COMPLETE.
+- **182 COMPLETE**, **0 PARTIAL**, **98 NOT_STARTED**, **1 UNVERIFIED**.
+- **Theory Coverage 62.43%** (118/189 thành phần) và **Code Coverage 70.75%** (75/106 thành phần).
+- **Độ phủ nghiêm ngặt 64.77%**. **Độ phủ đã thực hiện 64.77%**.
+- **Bài chính 74/74 COMPLETE**. Cây làm việc hiện có thêm 61 bài COMPLETE so với kiểm toán ban đầu.
 - **5/5 tuần có tiêu chí Canvas đủ rõ đạt yêu cầu ở local**. Week 03, 04, 09 và 11 đạt ngưỡng số bài. Week 12 có Floyd lưu vết đường đi. Commit nền đã được đối chiếu với GitHub. Kết quả trong báo cáo được xác minh trên cây làm việc đã kiểm thử. Chưa có biên nhận Canvas hoặc kết quả Accepted.
 
 ## II. Mapping đề bài
@@ -39,7 +39,7 @@ Theory HT/Tổng và Code HT/Tổng đếm thành phần, gồm cả phần tư�
 | Week | Theory HT/Tổng | Theory % | Code HT/Tổng | Code % | Hybrid HT/Tổng | Tổng HT/Tổng | Coverage % | Attempted Coverage % |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Week 01 | 5/5 | 100.00% | 0/0 | N/A | 0/0 | 5/5 | 100.00% | 100.00% |
-| Week 02 | 14/23 | 60.87% | 11/18 | 61.11% | 3/6 | 22/35 | 62.86% | 62.86% |
+| Week 02 | 13/23 | 56.52% | 10/18 | 55.56% | 2/6 | 21/35 | 60.00% | 60.00% |
 | Week 03 | 5/8 | 62.50% | 14/22 | 63.64% | 0/0 | 19/31 | 61.29% | 61.29% |
 | Week 04 | 6/12 | 50.00% | 8/8 | 100.00% | 2/2 | 12/18 | 66.67% | 66.67% |
 | Week 05 | 11/11 | 100.00% | 3/3 | 100.00% | 2/2 | 12/12 | 100.00% | 100.00% |
@@ -51,13 +51,13 @@ Theory HT/Tổng và Code HT/Tổng đếm thành phần, gồm cả phần tư�
 | Week 11 | 10/16 | 62.50% | 6/9 | 66.67% | 1/1 | 15/24 | 62.50% | 62.50% |
 | Week 12 | 6/7 | 85.71% | 5/5 | 100.00% | 0/0 | 11/12 | 91.67% | 91.67% |
 | Week 13 | 12/20 | 60.00% | 10/16 | 62.50% | 1/1 | 21/35 | 60.00% | 60.00% |
-| Toàn kỳ | 119/189 | 62.96% | 76/106 | 71.70% | 12/15 | 183/281 | 65.12% | 65.12% |
+| Toàn kỳ | 118/189 | 62.43% | 75/106 | 70.75% | 11/15 | 182/281 | 64.77% | 64.77% |
 
 
 | Week | Tổng | COMPLETE | PARTIAL | NOT_STARTED | UNVERIFIED | Theory-only HT/Tổng | Code-only HT/Tổng | Hybrid HT/Tổng | Unclassified HT/Tổng |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Week 01 | 5 | 5 | 0 | 0 | 0 | 5/5 | 0/0 | 0/0 | 0/0 |
-| Week 02 | 35 | 22 | 0 | 13 | 0 | 11/17 | 8/12 | 3/6 | 0/0 |
+| Week 02 | 35 | 21 | 0 | 14 | 0 | 11/17 | 8/12 | 2/6 | 0/0 |
 | Week 03 | 31 | 19 | 0 | 11 | 1 | 5/8 | 14/22 | 0/0 | 0/1 |
 | Week 04 | 18 | 12 | 0 | 6 | 0 | 4/10 | 6/6 | 2/2 | 0/0 |
 | Week 05 | 12 | 12 | 0 | 0 | 0 | 9/9 | 1/1 | 2/2 | 0/0 |
@@ -69,7 +69,7 @@ Theory HT/Tổng và Code HT/Tổng đếm thành phần, gồm cả phần tư�
 | Week 11 | 24 | 15 | 0 | 9 | 0 | 9/15 | 5/8 | 1/1 | 0/0 |
 | Week 12 | 12 | 11 | 0 | 1 | 0 | 6/7 | 5/5 | 0/0 | 0/0 |
 | Week 13 | 35 | 21 | 0 | 14 | 0 | 11/19 | 9/15 | 1/1 | 0/0 |
-| Toàn kỳ | 281 | 183 | 0 | 97 | 1 | 107/174 | 64/91 | 12/15 | 0/1 |
+| Toàn kỳ | 281 | 182 | 0 | 98 | 1 | 107/174 | 64/91 | 11/15 | 0/1 |
 
 ### Độ phủ theo phạm vi
 
@@ -77,11 +77,11 @@ Coverage = COMPLETE / tổng. Attempted Coverage = (COMPLETE + PARTIAL) / tổng
 
 | Phạm vi | Tổng | COMPLETE | PARTIAL | NOT_STARTED | UNVERIFIED | Coverage | Attempted | Theory HT/Tổng (%) | Code HT/Tổng (%) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Ngân hàng hợp lệ | 281 | 183 | 0 | 97 | 1 | 65.12% | 65.12% | 119/189 (62.96%) | 76/106 (71.70%) |
+| Ngân hàng hợp lệ | 281 | 182 | 0 | 98 | 1 | 64.77% | 64.77% | 118/189 (62.43%) | 75/106 (70.75%) |
 | Bài chính | 74 | 74 | 0 | 0 | 0 | 100.00% | 100.00% | 39/39 (100.00%) | 42/42 (100.00%) |
 | Ứng viên nộp có tiêu chí rõ | 56 | 38 | 0 | 18 | 0 | 67.86% | 67.86% | 18/32 (56.25%) | 23/27 (85.19%) |
-| Luyện thêm và nâng cao/tùy chọn | 201 | 106 | 0 | 95 | 0 | 52.74% | 52.74% | 78/146 (53.42%) | 33/63 (52.38%) |
-| Riêng luyện thêm | 115 | 85 | 0 | 30 | 0 | 73.91% | 73.91% | 68/94 (72.34%) | 20/27 (74.07%) |
+| Luyện thêm và nâng cao/tùy chọn | 201 | 105 | 0 | 96 | 0 | 52.24% | 52.24% | 77/146 (52.74%) | 32/63 (50.79%) |
+| Riêng luyện thêm | 115 | 84 | 0 | 31 | 0 | 73.04% | 73.04% | 67/94 (71.28%) | 19/27 (70.37%) |
 | Riêng nâng cao/tùy chọn | 86 | 21 | 0 | 65 | 0 | 24.42% | 24.42% | 10/52 (19.23%) | 13/36 (36.11%) |
 | Ôn giữa kỳ phù hợp | 5 | 3 | 0 | 2 | 0 | 60.00% | 60.00% | 2/4 (50.00%) | 1/1 (100.00%) |
 | Phạm vi chưa rõ | 1 | 0 | 0 | 0 | 1 | 0.00% | 0.00% | 0/0 (N/A) | 0/0 (N/A) |
@@ -92,7 +92,7 @@ Coverage = COMPLETE / tổng. Attempted Coverage = (COMPLETE + PARTIAL) / tổng
 | Week | Bài chính HT/Tổng (strict, attempted) | Luyện thêm và nâng cao HT/Tổng (strict, attempted) | Ứng viên nộp rõ HT/Tổng (strict, attempted) | Ôn giữa kỳ HT/Tổng (strict, attempted) |
 | --- | --- | --- | --- | --- |
 | Week 01 | 5/5 (100.00%, 100.00%) | 0/0 (N/A, N/A) | 0/0 (N/A, N/A) | 0/0 (N/A, N/A) |
-| Week 02 | 16/16 (100.00%, 100.00%) | 6/19 (31.58%, 31.58%) | 0/0 (N/A, N/A) | 0/0 (N/A, N/A) |
+| Week 02 | 16/16 (100.00%, 100.00%) | 5/19 (26.32%, 26.32%) | 0/0 (N/A, N/A) | 0/0 (N/A, N/A) |
 | Week 03 | 7/7 (100.00%, 100.00%) | 12/23 (52.17%, 52.17%) | 4/4 (100.00%, 100.00%) | 0/0 (N/A, N/A) |
 | Week 04 | 8/8 (100.00%, 100.00%) | 4/10 (40.00%, 40.00%) | 11/17 (64.71%, 64.71%) | 0/0 (N/A, N/A) |
 | Week 05 | 6/6 (100.00%, 100.00%) | 6/6 (100.00%, 100.00%) | 0/0 (N/A, N/A) | 0/0 (N/A, N/A) |
@@ -112,7 +112,7 @@ Coverage = COMPLETE / tổng. Attempted Coverage = (COMPLETE + PARTIAL) / tổng
 | Week | Strict trước | Strict sau | Theory sau | Code sau | Bài chính sau |
 |---|---:|---:|---:|---:|---:|
 | Week 01 | 5/5 (100.00%) | 5/5 (100.00%) | 5/5 (100.00%) | 0/0 (N/A) | 5/5 |
-| Week 02 | 19/35 (54.29%) | 22/35 (62.86%) | 14/23 (60.87%) | 11/18 (61.11%) | 16/16 |
+| Week 02 | 19/35 (54.29%) | 21/35 (60.00%) | 13/23 (56.52%) | 10/18 (55.56%) | 16/16 |
 | Week 03 | 9/31 (29.03%) | 19/31 (61.29%) | 5/8 (62.50%) | 14/22 (63.64%) | 7/7 |
 | Week 04 | 11/18 (61.11%) | 12/18 (66.67%) | 6/12 (50.00%) | 8/8 (100.00%) | 8/8 |
 | Week 05 | 7/12 (58.33%) | 12/12 (100.00%) | 11/11 (100.00%) | 3/3 (100.00%) | 6/6 |
@@ -166,7 +166,7 @@ Mỗi dòng dùng một ID. Với HYBRID, ghi riêng trạng thái theory và co
 
 - **Tài liệu đề bài.** Bài tập. Phân tích thuật toán. S03 [1.4. Analysis of Algorithms.docx](<Assignments/Đề bài/1.4. Analysis of Algorithms.docx>).
 - **Yêu cầu nộp.** Có W2-Bài tập. Số tối thiểu UNKNOWN.
-- **Độ phủ.** Theory 14/23 (60.87%) và Code 11/18 (61.11%).
+- **Độ phủ.** Theory 13/23 (56.52%) và Code 10/18 (55.56%).
 - **Kết luận.** UNKNOWN - thiếu số tối thiểu hoặc tiêu chí Canvas đầy đủ.
 
 #### Lý thuyết
@@ -212,14 +212,14 @@ Mỗi dòng dùng một ID. Với HYBRID, ghi riêng trạng thái theory và co
 
 | ID | Số hiệu gốc | Tên bài | Phạm vi | Loại | Trạng thái | Minh chứng | Phần còn thiếu |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| <a id="w02-1.4.39"></a>W02-1.4.39 | 1.4.39 (S03 ¶191) | Nâng độ chính xác phép đo DoublingRatio | Luyện thêm | HYBRID | COMPLETE (theory COMPLETE, code COMPLETE) | [Week 02/ImprovedDoublingRatio.java](<Assignments/Week 02/ImprovedDoublingRatio.java>) (main), [Week 02/AlgorithmAnalysis.md](<Assignments/Week 02/AlgorithmAnalysis.md>) (1.4.39) | Có tham số thứ hai, ba nhóm số lượt và nhận xét. Chạy lại cả ba nhóm. |
+| <a id="w02-1.4.39"></a>W02-1.4.39 | 1.4.39 (S03 ¶191) | Nâng độ chính xác phép đo DoublingRatio | Luyện thêm | HYBRID | NOT_STARTED (theory NOT_STARTED, code NOT_STARTED) | - | Đã rút khỏi cây làm việc trong lượt dọn. Bản trước khi rút có trong commit 454c2a8. |
 | <a id="w02-1.4.40"></a>W02-1.4.40 | 1.4.40 (S03 ¶193) | Lập và thẩm định giả thuyết 3-sum ngẫu nhiên | Luyện thêm | HYBRID | NOT_STARTED (theory NOT_STARTED, code NOT_STARTED) | - | Chưa tìm thấy lời giải tương ứng. |
 | <a id="w02-1.4.41"></a>W02-1.4.41 | 1.4.41 (S03 ¶195) | Ước lượng thời gian bốn chương trình ở một triệu số | Luyện thêm | HYBRID | NOT_STARTED (theory NOT_STARTED, code NOT_STARTED) | - | Chưa tìm thấy lời giải tương ứng. |
 | <a id="w02-1.4.42"></a>W02-1.4.42 | 1.4.42 (S03 ¶197) | Ước lượng kích thước tối đa qua DoublingRatio | Luyện thêm | HYBRID | NOT_STARTED (theory NOT_STARTED, code NOT_STARTED) | - | Chưa tìm thấy lời giải tương ứng. |
 | <a id="w02-1.4.44"></a>W02-1.4.44 | 1.4.44 (S03 ¶199) | Thẩm định quy luật birthday problem | Luyện thêm | HYBRID | COMPLETE (theory COMPLETE, code COMPLETE) | [Week 02/BirthdayProblem.java](<Assignments/Week 02/BirthdayProblem.java>) (main) | Chương trình tính chuẩn lý thuyết và tỷ số. Chạy 1.000 lượt cho mỗi N=100, 1.000, 10.000. |
 | <a id="w02-1.4.45"></a>W02-1.4.45 | 1.4.45 (S03 ¶201-202) | Thẩm định quy luật coupon collector | Luyện thêm | HYBRID | COMPLETE (theory COMPLETE, code COMPLETE) | [Week 02/CouponCollector.java](<Assignments/Week 02/CouponCollector.java>) (main) | Tính H_N, kỳ vọng và tỷ số. Chạy 1.000 lượt cho mỗi N=100, 1.000, 10.000. |
 
-**Bài còn thiếu hoặc chưa xác minh.** [W02-1.4.14](#w02-1.4.14), [W02-1.4.15](#w02-1.4.15), [W02-1.4.18](#w02-1.4.18), [W02-1.4.19](#w02-1.4.19), [W02-1.4.20](#w02-1.4.20), [W02-1.4.22](#w02-1.4.22), [W02-1.4.23](#w02-1.4.23), [W02-1.4.24](#w02-1.4.24), [W02-1.4.25](#w02-1.4.25), [W02-1.4.26](#w02-1.4.26), [W02-1.4.40](#w02-1.4.40), [W02-1.4.41](#w02-1.4.41), [W02-1.4.42](#w02-1.4.42).
+**Bài còn thiếu hoặc chưa xác minh.** [W02-1.4.14](#w02-1.4.14), [W02-1.4.15](#w02-1.4.15), [W02-1.4.18](#w02-1.4.18), [W02-1.4.19](#w02-1.4.19), [W02-1.4.20](#w02-1.4.20), [W02-1.4.22](#w02-1.4.22), [W02-1.4.23](#w02-1.4.23), [W02-1.4.24](#w02-1.4.24), [W02-1.4.25](#w02-1.4.25), [W02-1.4.26](#w02-1.4.26), [W02-1.4.39](#w02-1.4.39), [W02-1.4.40](#w02-1.4.40), [W02-1.4.41](#w02-1.4.41), [W02-1.4.42](#w02-1.4.42).
 
 ### Week 03 - Stacks and Queues
 
@@ -232,7 +232,7 @@ Mỗi dòng dùng một ID. Với HYBRID, ghi riêng trạng thái theory và co
 
 | ID | Số hiệu gốc | Tên bài | Phạm vi | Loại | Trạng thái | Minh chứng | Phần còn thiếu |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| <a id="w03-q01"></a>W03-Q01 | COS226 f24 6 (S02 ¶027-045) | Self-printing queue và chi phí khấu hao | Bài chính | THEORY | COMPLETE | [Week 03/SelfPrintingQueue.md](<Assignments/Week 03/SelfPrintingQueue.md>) (ý a-c) | Đúng vết in, Θ(n) xấu nhất và Θ(n) khấu hao. |
+| <a id="w03-q01"></a>W03-Q01 | COS226 f24 6 (S02 ¶027-045) | Self-printing queue và chi phí khấu hao | Bài chính | THEORY | COMPLETE | [Week 03/StackQueueTheory.md](<Assignments/Week 03/StackQueueTheory.md>) (Self-printing queue - COS226 Fall 2024, câu 6) | Đúng vết in, Θ(n) xấu nhất và Θ(n) khấu hao. |
 | <a id="w03-1.3.3"></a>W03-1.3.3 | 1.3.3 (S02 ¶074-075) | Nhận diện chuỗi pop bất khả thi | Luyện thêm | THEORY | COMPLETE | [Week 03/StackQueueTheory.md](<Assignments/Week 03/StackQueueTheory.md>) (1.3.3) | Đủ tám phương án, vết push cho các phương án hợp lệ và khóa chặn cho b, f, g. |
 | <a id="w03-1.3.6"></a>W03-1.3.6 | 1.3.6 (S02 ¶080-083) | Giải thích stack thay đổi queue ra sao | Luyện thêm | THEORY | COMPLETE | [Week 03/StackQueueTheory.md](<Assignments/Week 03/StackQueueTheory.md>) (1.3.6) | Chứng minh hai vòng đảo queue theo FIFO và LIFO. |
 | <a id="w03-1.3.13"></a>W03-1.3.13 | 1.3.13 (S02 ¶092-096) | Nhận diện chuỗi output FIFO bất khả thi | Luyện thêm | THEORY | COMPLETE | [Week 03/StackQueueTheory.md](<Assignments/Week 03/StackQueueTheory.md>) (1.3.13) | Chứng minh bất biến FIFO và loại b, c, d. |
@@ -246,7 +246,7 @@ Mỗi dòng dùng một ID. Với HYBRID, ghi riêng trạng thái theory và co
 | ID | Số hiệu gốc | Tên bài | Phạm vi | Loại | Trạng thái | Minh chứng | Phần còn thiếu |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | <a id="w03-ll"></a>W03-LL | Thực hành và về nhà (S02 ¶012-024) | LinkedList String, API chỉ có first và ba hàm đệ quy | Bài chính | CODE | COMPLETE | [Week 03/LinkedList.java](<Assignments/Week 03/LinkedList.java>) (append, deleteFirst, deleteAll) | Đúng API, có helper private đệ quy. Đề ghi làm lại qua đệ quy, không chỉ định nộp hai file phiên bản. |
-| <a id="w03-b01"></a>W03-B01 | Thử nghiệm code mẫu (S02 ¶048-049) | Chạy các phiên bản Stack và Queue với dữ liệu test | Bài chính | CODE | COMPLETE | [Week 03/StackQueueTrials.md](<Assignments/Week 03/StackQueueTrials.md>), [Week 03/StackQueueDemo.java](<Assignments/Week 03/StackQueueDemo.java>) | Chạy lại 4 lớp chuẩn và chương trình đối chiếu. Tính công việc chạy thử được giao. |
+| <a id="w03-b01"></a>W03-B01 | Thử nghiệm code mẫu (S02 ¶048-049) | Chạy các phiên bản Stack và Queue với dữ liệu test | Bài chính | CODE | COMPLETE | [Week 03/StackQueueTheory.md](<Assignments/Week 03/StackQueueTheory.md>) (Bài 1 - Thử nghiệm các cài đặt Stack và Queue), [Week 03/StackQueueDemo.java](<Assignments/Week 03/StackQueueDemo.java>) | Chạy lại 4 lớp chuẩn và chương trình đối chiếu. Tính công việc chạy thử được giao. |
 | <a id="w03-queue"></a>W03-QUEUE | Khuyến nghị tự cài Queue (S02 ¶051-052) | Tự cài queue và tập chạy thử | Luyện thêm | CODE | COMPLETE | [Week 03/StackQueueDemo.java](<Assignments/Week 03/StackQueueDemo.java>) (LinkedQueue) | FIFO danh sách liên kết, kiểm tra với Queue của algs4. |
 | <a id="w03-b02"></a>W03-B02 | 2 (S02 ¶054-055) | Balanced Brackets | Bài chính / ứng viên nộp | CODE | COMPLETE | [Week 03/BalancedBrackets.java](<Assignments/Week 03/BalancedBrackets.java>) (isBalanced, main) | Kiểm tra đúng ngoặc lồng, lệch cặp và thiếu ngoặc theo miền đầu vào judge. |
 | <a id="w03-b03"></a>W03-B03 | 3 (S02 ¶057-061) | Queue Using Two Stacks | Bài chính / ứng viên nộp | CODE | COMPLETE | [Week 03/QueueUsingTwoStacks.java](<Assignments/Week 03/QueueUsingTwoStacks.java>) (TwoStackQueue, main) | Hai stack và chuyển lười. Đạt ca chuyển lô, dequeue và in đầu hàng. |
@@ -640,7 +640,7 @@ W09-B03 và W09-B04 là một cặp hợp lệ. Cả hai API đã chạy kiểm 
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | <a id="w11-q01"></a>W11-Q01 | COS226 f25 1a (S08 ¶007-019) | Bộ nhớ LinearProbingHashST với quy tắc resize | Bài chính | THEORY | COMPLETE | [Week 11/HashTableTheory.md](<Assignments/Week 11/HashTableTheory.md>) (Câu COS226 f25 1a) | Đúng hạng chính 96n byte và giải thích giới hạn tải. |
 | <a id="w11-b02"></a>W11-B02 | Bài 2 (S08 ¶024-037) | Trace max-heap, BST và một cây tìm kiếm cân bằng | Bài chính | THEORY | COMPLETE | [Week 11/bai2/TreeTraces.md](<Assignments/Week 11/bai2/TreeTraces.md>) (ý a-c) | Có tất cả trạng thái chèn và xóa, dùng AVL cho lựa chọn cây cân bằng. |
-| <a id="w11-b03"></a>W11-B03 | Bài 3 (S08 ¶039-053) | Trace chèn và tìm trên hai bảng băm độ dài 17 | Bài chính | THEORY | COMPLETE | [Week 11/bai3/HashTables.md](<Assignments/Week 11/bai3/HashTables.md>) (ý a-b) | Giả định h(k)=k mod 17, có va chạm, wraparound và tìm thất bại. |
+| <a id="w11-b03"></a>W11-B03 | Bài 3 (S08 ¶039-053) | Trace chèn và tìm trên hai bảng băm độ dài 17 | Bài chính | THEORY | COMPLETE | [Week 11/HashTableTheory.md](<Assignments/Week 11/HashTableTheory.md>) (Bài 3 - Vết bảng băm) | Giả định h(k)=k mod 17, có va chạm, wraparound và tìm thất bại. |
 | <a id="w11-3.4.1"></a>W11-3.4.1 | 3.4.1 (S08 ¶090) | Trace separate chaining cho EASYQUTION, M=5 | Luyện thêm | THEORY | COMPLETE | [Week 11/HashTableTheory.md](<Assignments/Week 11/HashTableTheory.md>) (3.4.1) | Đủ thứ tự chèn, bucket và trạng thái dây nối cho M=5. |
 | <a id="w11-3.4.5"></a>W11-3.4.5 | 3.4.5 (S08 ¶094-097) | hashCode luôn trả 17 có hợp lệ không | Luyện thêm | THEORY | COMPLETE | [Week 11/HashTableTheory.md](<Assignments/Week 11/HashTableTheory.md>) (3.4.5) | Đúng hợp đồng hashCode và giải thích suy giảm chi phí tra cứu. |
 | <a id="w11-3.4.6"></a>W11-3.4.6 | 3.4.6 (S08 ¶098) | Chứng minh mỗi bit có thể ảnh hưởng hàm băm mod nguyên tố | Nâng cao/tùy chọn | THEORY | NOT_STARTED | - | Chưa tìm thấy lời giải tương ứng. |
@@ -658,7 +658,7 @@ W09-B03 và W09-B04 là một cặp hợp lệ. Cả hai API đã chạy kiểm 
 
 | ID | Số hiệu gốc | Tên bài | Phạm vi | Loại | Trạng thái | Minh chứng | Phần còn thiếu |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| <a id="w11-b01"></a>W11-B01 | Bài 1 (S08 ¶021-023) | Chạy separate chaining và linear probing với dữ liệu test | Bài chính | CODE | COMPLETE | [Week 11/bai1/HashTableTrials.md](<Assignments/Week 11/bai1/HashTableTrials.md>), [Week 09/bai1/tinyST.txt](<Assignments/Week 09/bai1/tinyST.txt>) | Chạy lại hai lớp mẫu và so khớp cả thứ tự khóa lẫn cặp key-value. |
+| <a id="w11-b01"></a>W11-B01 | Bài 1 (S08 ¶021-023) | Chạy separate chaining và linear probing với dữ liệu test | Bài chính | CODE | COMPLETE | [Week 11/HashTableTheory.md](<Assignments/Week 11/HashTableTheory.md>) (Bài 1 - Chạy thử hai bảng băm), [Week 09/bai1/tinyST.txt](<Assignments/Week 09/bai1/tinyST.txt>) | Chạy lại hai lớp mẫu và so khớp cả thứ tự khóa lẫn cặp key-value. |
 | <a id="w11-b04"></a>W11-B04 | Bài 4 (S08 ¶055-061) | Pairs bắt buộc dùng HashSet hoặc HashTable | Bài chính / ứng viên nộp | CODE | COMPLETE | [Week 11/bai4/Pairs.java](<Assignments/Week 11/bai4/Pairs.java>) (main) | Đạt mẫu và ca cận int. Dùng khóa phân biệt và cộng bằng long. |
 | <a id="w11-b06"></a>W11-B06 | Bài 6 (S08 ¶078-087) | Running Median bắt buộc dùng BST | Bài chính / ứng viên nộp | CODE | COMPLETE | [Week 11/bai6/RunningMedian.java](<Assignments/Week 11/bai6/RunningMedian.java>) (main, Entry) | Hai TreeSet có khóa phụ chỉ số, xử lý lặp và trung vị âm .5. Mẫu và biên int đạt. |
 | <a id="w11-3.4.2"></a>W11-3.4.2 | 3.4.2 (S08 ¶091) | Sửa SeparateChainingHashST để dùng node trực tiếp | Luyện thêm | CODE | COMPLETE | [Week 11/3.4.9/SeparateChainingHashST.java](<Assignments/Week 11/3.4.9/SeparateChainingHashST.java>) (Node, keys, resize) | Dùng node trực tiếp, có API bảng tra cứu và resize. Kiểm xung đột, cập nhật, duyệt key và co/giãn bảng với HashMap làm đối chứng. |
@@ -671,7 +671,7 @@ W09-B03 và W09-B04 là một cặp hợp lệ. Cả hai API đã chạy kiểm 
 
 | ID | Số hiệu gốc | Tên bài | Phạm vi | Loại | Trạng thái | Minh chứng | Phần còn thiếu |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| <a id="w11-b05"></a>W11-B05 | Bài 5 (S08 ¶063-076) | Missing Numbers bằng ba cách, kèm phân tích | Bài chính / ứng viên nộp | HYBRID | COMPLETE (theory COMPLETE, code COMPLETE) | [Week 11/bai5/MissingNumbersHashMap.java](<Assignments/Week 11/bai5/MissingNumbersHashMap.java>), [Week 11/bai5/MissingNumbersSorting.java](<Assignments/Week 11/bai5/MissingNumbersSorting.java>), [Week 11/bai5/MissingNumbersCountingSort.java](<Assignments/Week 11/bai5/MissingNumbersCountingSort.java>), [Week 11/bai5/Complexity.md](<Assignments/Week 11/bai5/Complexity.md>) | Ba chương trình đều đạt mẫu và ca lặp có miền kề biên rộng 100. Đủ phân tích thời gian và bộ nhớ. |
+| <a id="w11-b05"></a>W11-B05 | Bài 5 (S08 ¶063-076) | Missing Numbers bằng ba cách, kèm phân tích | Bài chính / ứng viên nộp | HYBRID | COMPLETE (theory COMPLETE, code COMPLETE) | [Week 11/bai5/MissingNumbersHashMap.java](<Assignments/Week 11/bai5/MissingNumbersHashMap.java>), [Week 11/bai5/MissingNumbersSorting.java](<Assignments/Week 11/bai5/MissingNumbersSorting.java>), [Week 11/bai5/MissingNumbersCountingSort.java](<Assignments/Week 11/bai5/MissingNumbersCountingSort.java>), [Week 11/HashTableTheory.md](<Assignments/Week 11/HashTableTheory.md>) (Bài 5 - So sánh ba cách tìm Missing Numbers) | Ba chương trình đều đạt mẫu và ca lặp có miền kề biên rộng 100. Đủ phân tích thời gian và bộ nhớ. |
 
 **Bài còn thiếu hoặc chưa xác minh.** [W11-3.4.3](#w11-3.4.3), [W11-3.4.4](#w11-3.4.4), [W11-3.4.6](#w11-3.4.6), [W11-3.4.7](#w11-3.4.7), [W11-3.4.8](#w11-3.4.8), [W11-3.4.13](#w11-3.4.13), [W11-3.4.14](#w11-3.4.14), [W11-3.4.22](#w11-3.4.22), [W11-3.4.24](#w11-3.4.24).
 
@@ -841,7 +841,7 @@ Sắp theo tuần. Trong từng tuần, bài PARTIAL xuất hiện trước bài
 
 ### HYBRID
 
-- **Week 02** - [W02-1.4.40](#w02-1.4.40), [W02-1.4.41](#w02-1.4.41), [W02-1.4.42](#w02-1.4.42).
+- **Week 02** - [W02-1.4.39](#w02-1.4.39), [W02-1.4.40](#w02-1.4.40), [W02-1.4.41](#w02-1.4.41), [W02-1.4.42](#w02-1.4.42).
 
 ### UNCLASSIFIED
 
@@ -886,6 +886,14 @@ Sắp theo tuần. Trong từng tuần, bài PARTIAL xuất hiện trước bài
 - Đối chiếu các yêu cầu trong S05 ¶013-025. Viết Mergesort top-down với Insertion Sort cho đoạn ngắn, lưu bộ dữ liệu, số đo và đồ thị. Báo cáo mô tả cách chạy lại, cách tính tỷ số và sự khác nhau theo loại đầu vào.
 - Đã biên dịch hai file Java mới và chạy ba JVM với 12 ngưỡng trên 30 tổ hợp. Kiểm cấu trúc cả 96 dữ liệu, đủ 9.720 lượt đo và đối chiếu kết quả sắp xếp với Arrays.sort. Bộ kiểm thử riêng đạt 160.446 so sánh đối chứng.
 - W05-CUT hoàn thành cả hai thành phần. Week 05 đạt 12/12, toàn kỳ đạt 183/281. Phạm vi xác minh là lời giải, dữ liệu và kết quả local. Việc nộp Canvas chưa xác minh. [Báo cáo project](<Assignments/Week 05/cutoff/REPORT.md>).
+
+### Rà lại số file theo tuần
+
+- Week 02 bỏ phần thực nghiệm 1.4.39 về cải tiến DoublingRatio, gồm file Java và mục kết quả đo. Số file giảm từ 13 xuống 12, số bài hoàn thành còn 21/35. Bài vẫn có ID và nằm trong mẫu số của đề.
+- Week 03 nhập lời giải self-printing queue và phần chạy thử Stack/Queue vào cùng StackQueueTheory.md. Số file giảm từ 15 xuống 13, vẫn đủ 19/31 bài.
+- Week 04 có 21 file, gồm bốn tệp dữ liệu số nguyên và ba CSV thực nghiệm. Week 05 nhóm toàn bộ mã, bộ dữ liệu, đồ thị và kết quả của CUTOFF trong một thư mục project. Cả hai tuần giữ bộ minh chứng của các bài thực nghiệm.
+- Week 11 gộp ghi chú chạy thử bảng băm, vết dò và phân tích Missing Numbers vào HashTableTheory.md. Số file giảm từ 11 xuống 8 và độ phủ vẫn là 15/24.
+- Sau khi dọn, toàn kỳ đạt 182/281, bài chính 74/74. Bản trước khi dọn đã có trên GitHub. [Commit 454c2a8](https://github.com/kieran-lucas/2627I_DSA_10_TranAnhDuc/commit/454c2a88d1fda78dbcac81c12f79851b62566c1b).
 
 ### Kiểm chứng ở snapshot nền
 
