@@ -64,6 +64,24 @@ Cây `edgeTo` có ba con 5, 2, 6 dưới gốc 0. Đỉnh 10 là con của 5 và
 
 Dấu `–` dùng cho gốc hoặc đỉnh chưa được thăm.
 
+## 4.1.12 · Khoảng cách giữa hai đỉnh trong cây BFS
+
+Gọi `s` là gốc, `d_G` là khoảng cách trong đồ thị và `d_T` là khoảng cách dọc theo cây BFS. Độ sâu của mỗi đỉnh bằng khoảng cách ngắn nhất từ `s`, nên bất đẳng thức tam giác cho cận dưới `|d_G(s,v) − d_G(s,w)| ≤ d_G(v,w)`. Đường đi trong cây cũng là một đường đi trong đồ thị, nên `d_G(v,w) ≤ d_T(v,w)`.
+
+Ví dụ, với các cạnh `s–v` và `s–w`, hai đỉnh `v` và `w` cách nhau hai cạnh. Thêm cạnh `v–w` giữ nguyên cây BFS từ `s` và giảm khoảng cách giữa chúng xuống một cạnh. Khi hai cận trùng nhau, ta xác định được khoảng cách chính xác từ cây BFS.
+
 ## 4.1.14 · Thay queue bằng stack
 
 **Không.** Cho các cạnh vô hướng `s–a, s–b, a–t, b–c, c–t`. Nếu a được đưa vào stack trước b và các đỉnh được đánh dấu khi đưa vào, b sẽ được lấy ra trước. Khi đến lượt a, t đã được đánh dấu theo đường `s → b → c → t` dài ba cạnh. Đường ngắn nhất `s → a → t` chỉ dài hai cạnh.
+
+## 4.1.19 · Tìm thành phần liên thông
+
+Vòng ngoài xét các đỉnh từ 0 đến 11. Mỗi khi gặp một đỉnh chưa đánh dấu, `CC` gọi DFS và gán cùng một mã thành phần cho mọi đỉnh vừa thăm. DFS dùng thứ tự danh sách kề ở bài 4.1.2.
+
+| Đỉnh bắt đầu DFS | Thứ tự thăm trong lần gọi | Mã thành phần |
+|---:|---|---:|
+| 0 | 0, 5, 10, 3, 6, 2 | 0 |
+| 1 | 1, 4, 8, 11, 7 | 1 |
+| 9 | 9 | 2 |
+
+Các đỉnh còn lại đã được đánh dấu khi vòng ngoài xét đến. Kết quả có **3 thành phần liên thông** và mảng `id[0..11]` là `[0, 1, 0, 0, 1, 0, 0, 1, 1, 2, 0, 1]`.
