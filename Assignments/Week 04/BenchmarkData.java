@@ -10,7 +10,7 @@ public class BenchmarkData {
             String filename = size / 1000 + "Kints.txt";
             Path path = Paths.get("algs4-data", filename);
             if (!Files.isRegularFile(path)) {
-                path = Paths.get("Assignments", "Week 4", "algs4-data", filename);
+                path = Paths.get("Assignments", "Week 04", "algs4-data", filename);
             }
             In input = new In(path.toString());
             int[] values = input.readAllInts();
