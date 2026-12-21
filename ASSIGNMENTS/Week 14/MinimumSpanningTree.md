@@ -96,3 +96,31 @@ Sau khi xóa đỉnh 7 và các cạnh kề với nó, Kruskal chọn các cạn
 | 2–6 | 0,40 |
 
 Hai cạnh nhẹ hơn 2–6 bị bỏ là 1–2 và 0–4 vì hai đầu của chúng đã liên thông ở thời điểm xét. Sáu cạnh được chọn nối đủ bảy đỉnh còn lại, với tổng trọng số **1,79**.
+
+## 4.3.9 · `EdgeWeightedGraph` đọc từ input stream
+
+Cài đặt `EdgeWeightedGraph` bằng danh sách kề `Bag<Edge>[]`, bổ sung constructor `EdgeWeightedGraph(In in)` đọc số đỉnh $V$, số cạnh $E$ và $E$ bộ ba `(v, w, weight)`, có kiểm tra hợp lệ chỉ số đỉnh và định dạng đầu vào. [EdgeWeightedGraph.java](4.3.9/EdgeWeightedGraph.java)
+
+## 4.3.10 · `EdgeWeightedGraph` dùng ma trận kề cho đồ thị dày
+
+Cài đặt `AdjMatrixEdgeWeightedGraph` lưu ma trận `Edge[V][V]` đối xứng cho đồ thị vô hướng dày. Hàm `addEdge(Edge e)` từ chối cạnh song song bằng cách trả về `false` nếu `adj[v][w] != null`. Bộ nhớ là $\Theta(V^2)$, kiểm tra tồn tại cạnh trong $O(1)$ và duyệt đỉnh kề của một đỉnh mất $O(V)$. [AdjMatrixEdgeWeightedGraph.java](4.3.10/AdjMatrixEdgeWeightedGraph.java)
+
+## 4.3.14 · Xóa một cạnh khỏi $G$ và cập nhật MST trong $O(E)$
+
+Giả sử $T$ là một MST của $G$, ta xóa cạnh $e=(u,v)$ và đồ thị $G' = G \setminus \{e\}$ vẫn liên thông.
+
+1. **Nếu $e \notin T$**: Mọi cây bao trùm của $G'$ đều là cây bao trùm của $G$, mà $T$ vẫn nằm trong $G'$, nên $T$ tiếp tục là MST của $G'$.
+2. **Nếu $e \in T$**: Xóa $e$ khỏi $T$ chia $T$ thành hai thành phần liên thông $A$ (chứa $u$) và $B$ (chứa $v$). Dùng BFS/DFS trên $T \setminus \{e\}$ để đánh dấu mọi đỉnh thuộc $A$ trong $O(V)$. Sau đó duyệt toàn bộ các cạnh còn lại trong $G'$ để tìm cạnh $e^*$ nhẹ nhất có một đầu thuộc $A$ và một đầu thuộc $B$ (mất $O(E)$). Thêm $e^*$ vào $T \setminus \{e\}$ thu được $T'$.
+
+**Chứng minh đúng đắn:** Theo tính chất lát cắt (cut property) áp dụng cho lát cắt $(A, B)$ trong $G'$, cạnh nhẹ nhất $e^*$ vượt qua lát cắt chắc chắn thuộc một MST của $G'$. Do $G'$ liên thông nên $e^*$ luôn tồn tại. Tổng thời gian là $O(V + E) = O(E)$.
+
+## 4.3.15 · Thêm một cạnh mới vào $G$ và cập nhật MST trong $O(V)$
+
+Giả sử $T$ là một MST của $G$ và ta thêm cạnh mới $e=(u,v)$ có trọng số $w(e)$.
+
+1. Nếu $u = v$ (self-loop), MST không đổi.
+2. Ngược lại, trong $T$ tồn tại duy nhất một đường đi đơn $P$ nối $u$ và $v$. Chạy DFS/BFS trên $T$ (chỉ có $V-1$ cạnh) để tìm đường đi $P$ trong $O(V)$.
+3. Ghép $e$ vào $T$ tạo thành chu trình duy nhất $C = P \cup \{e\}$. Tìm cạnh $e_{\max}$ có trọng số lớn nhất trên $C$ (bao gồm cả $e$).
+4. Loại bỏ $e_{\max}$ khỏi $T \cup \{e\}$: nếu $e_{\max} = e$ thì giữ nguyên $T$; nếu không, thay $e_{\max}$ bằng $e$.
+
+**Chứng minh đúng đắn:** Theo tính chất chu trình (cycle property), cạnh nặng nhất $e_{\max}$ trong chu trình $C$ có thể loại khỏi đồ thị mà không làm tăng trọng số MST. Vì $T' = (T \cup \{e\}) \setminus \{e_{\max}\}$ vẫn liên thông, có $V-1$ cạnh và không có cạnh nào nặng hơn có thể cải thiện nó, $T'$ là MST của $G \cup \{e\}$. Tổng thời gian là $O(V)$.
